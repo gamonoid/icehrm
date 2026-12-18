@@ -1,48 +1,49 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: IceHrm\n"
+"Report-Msgid-Bugs-To: https://icehrm.com\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2018-08-08T06:20:21+05:30\n"
-"PO-Revision-Date: 2018-08-08T06:20:21+05:30\n"
-"Language: Swedish\n"
+"PO-Revision-Date: 2026-12-18T22:47:50+00:00\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Save"
 msgstr "Spara"
 
 msgid "Cancel"
-msgstr "Annullera"
+msgstr "Avbryt"
 
 msgid "Done"
-msgstr "Gjort"
+msgstr "Klar"
 
 msgid "Clocked In Employees"
-msgstr "Klockade i anställda"
+msgstr "Instämplade anställda"
 
 msgid "Candidates"
-msgstr "kandidater"
+msgstr "Kandidater"
 
 msgid "View Employees"
 msgstr "Visa anställda"
 
 msgid "Add a New Employee"
-msgstr "Lägg till en ny anställd"
+msgstr "Lägg till ny anställd"
 
 msgid "Leave Calendar"
-msgstr "Lämna kalender"
+msgstr "Ledighetskalender"
 
 msgid "Manage Client/Projects"
-msgstr "Hantera klient / projekt"
+msgstr "Hantera kunder/projekt"
 
 msgid "Home"
-msgstr "Hem"
+msgstr "Start"
 
 msgid "Quick Access"
-msgstr "Snabb åtkomst"
+msgstr "Snabbåtkomst"
 
 msgid "Switch"
 msgstr "Växla"
@@ -57,7 +58,7 @@ msgid "Help"
 msgstr "Hjälp"
 
 msgid "About"
-msgstr "Handla om"
+msgstr "Om"
 
 msgid "Version"
 msgstr "Version"
@@ -72,73 +73,73 @@ msgid "Admin"
 msgstr "Administration"
 
 msgid "Dashboard"
-msgstr "instrumentbräda"
+msgstr "Översikt"
 
 msgid "Company Structure"
-msgstr "Företagsstruktur"
+msgstr "Organisationsstruktur"
 
 msgid "Job Details Setup"
-msgstr "Inställningar för jobbinformation"
+msgstr "Tjänsteinställningar"
 
 msgid "Qualifications Setup"
-msgstr "Inställningar för kvalifikationer"
+msgstr "Kvalifikationsinställningar"
 
 msgid "Training Setup"
 msgstr "Utbildningsinställningar"
 
 msgid "Projects/Client Setup"
-msgstr "Projekt / Client Setup"
+msgstr "Projekt- och kundinställningar"
 
 msgid "Leave Settings"
-msgstr "Lämna inställningar"
+msgstr "Ledighetsinställningar"
 
 msgid "Company Loans"
 msgstr "Företagslån"
 
 msgid "Audit Log"
-msgstr "Revisionslogg"
+msgstr "Granskningslogg"
 
 msgid "Employees"
-msgstr "anställda"
+msgstr "Anställda"
 
 msgid "Employee History"
-msgstr "Anställd historia"
+msgstr "Anställningshistorik"
 
 msgid "Document Management"
 msgstr "Dokumenthantering"
 
 msgid "Travel Administration"
-msgstr "Travel Administration"
+msgstr "Reseadministration"
 
 msgid "Expense Administration"
-msgstr "Expense Administration"
+msgstr "Utläggsadministration"
 
 msgid "Monitor Attendance"
-msgstr "Monitor Attendance"
+msgstr "Övervaka närvaro"
 
 msgid "Performance Charts"
-msgstr "Prestanda diagram"
+msgstr "Prestationsdiagram"
 
 msgid "Overtime Administration"
 msgstr "Övertidsadministration"
 
 msgid "Admin Reports"
-msgstr "Admin rapporter"
+msgstr "Administratörsrapporter"
 
 msgid "Reports"
-msgstr "rapporter"
+msgstr "Rapporter"
 
 msgid "Report Files"
-msgstr "Rapportera filer"
+msgstr "Rapportfiler"
 
 msgid "System"
-msgstr "Systemet"
+msgstr "System"
 
 msgid "Settings"
-msgstr "inställningar"
+msgstr "Inställningar"
 
 msgid "Users"
-msgstr "användare"
+msgstr "Användare"
 
 msgid "Manage Modules"
 msgstr "Hantera moduler"
@@ -147,70 +148,70 @@ msgid "Manage Permissions"
 msgstr "Hantera behörigheter"
 
 msgid "Upgrade"
-msgstr "uppgradering"
+msgstr "Uppgradering"
 
 msgid "Manage Metadata"
 msgstr "Hantera metadata"
 
 msgid "Field Names Setup"
-msgstr "Fältnamn Setup"
+msgstr "Inställningar för fältnamn"
 
 msgid "Payroll"
-msgstr "Löner"
+msgstr "Lönehantering"
 
 msgid "Salary"
 msgstr "Lön"
 
 msgid "Payroll Reports"
-msgstr "Löneskalder"
+msgstr "Lönerapporter"
 
 msgid "Recruitment"
 msgstr "Rekrytering"
 
 msgid "Recruitment Setup"
-msgstr "Rekrytering Setup"
+msgstr "Rekryteringsinställningar"
 
 msgid "Job Positions"
-msgstr "Jobb positioner"
+msgstr "Lediga tjänster"
 
 msgid "Personal Information"
-msgstr "Personlig information"
+msgstr "Personuppgifter"
 
 msgid "Basic Information"
-msgstr "Grundläggande information"
+msgstr "Grunduppgifter"
 
 msgid "Qualifications"
-msgstr "kvalifikationer"
+msgstr "Kvalifikationer"
 
 msgid "Dependents"
-msgstr "anhöriga"
+msgstr "Anhöriga"
 
 msgid "Emergency Contacts"
 msgstr "Nödkontakter"
 
 msgid "Leave"
-msgstr "Lämna"
+msgstr "Ledighet"
 
 msgid "Leave Management"
-msgstr "Lämna ledningen"
+msgstr "Ledighetshantering"
 
 msgid "Time Management"
-msgstr "Tidsplanering"
+msgstr "Tidhantering"
 
 msgid "Projects"
-msgstr "projekt"
+msgstr "Projekt"
 
 msgid "Attendance"
 msgstr "Närvaro"
 
 msgid "Time Sheets"
-msgstr "Tidsschema"
+msgstr "Tidrapporter"
 
 msgid "Attendance Sheets"
-msgstr "Deltagande ark"
+msgstr "Närvarolistor"
 
 msgid "Overtime Requests"
-msgstr "Övertidsbegäran"
+msgstr "Övertidsansökningar"
 
 msgid "Documents"
 msgstr "Dokument"
@@ -222,91 +223,91 @@ msgid "Company"
 msgstr "Företag"
 
 msgid "Staff Directory"
-msgstr "Staff Directory"
+msgstr "Personalkatalog"
 
 msgid "Training"
-msgstr "Träning"
+msgstr "Utbildning"
 
 msgid "Travel Management"
-msgstr "Travel Management"
+msgstr "Resehantering"
 
 msgid "Travel"
-msgstr "Resa"
+msgstr "Tjänsteresor"
 
 msgid "Finance"
-msgstr "Finansiera"
+msgstr "Ekonomi"
 
 msgid "Expenses"
-msgstr "kostnader"
+msgstr "Utlägg"
 
 msgid "Loans"
-msgstr "lån"
+msgstr "Lån"
 
 msgid "User Reports"
 msgstr "Användarrapporter"
 
 msgid "People"
-msgstr "människor"
+msgstr "Personal"
 
 msgid "Manage"
 msgstr "Hantera"
 
 msgid "Departments"
-msgstr "avdelningar"
+msgstr "Avdelningar"
 
 msgid "Active Projects"
 msgstr "Aktiva projekt"
 
 msgid "Update Clients/Projects"
-msgstr "Uppdatera klienter / projekt"
+msgstr "Uppdatera kunder/projekt"
 
 msgid "Entries Last Week"
-msgstr "Inlägg förra veckan"
+msgstr "Registreringar förra veckan"
 
 msgid "Upcoming"
-msgstr "kommande"
+msgstr "Kommande"
 
 msgid "View / Download Reports"
-msgstr "Visa / Hämta rapporter"
+msgstr "Visa / ladda ner rapporter"
 
 msgid "Generate a Report"
-msgstr "Skapa en rapport"
+msgstr "Skapa rapport"
 
 msgid "Configure"
-msgstr "konfigurera"
+msgstr "Konfigurera"
 
 msgid "Update"
-msgstr "Uppdatering"
+msgstr "Uppdatera"
 
 msgid "Applicants"
-msgstr "sökande"
+msgstr "Sökande"
 
 msgid "Active Jobs"
-msgstr "Aktiva jobb"
+msgstr "Aktiva tjänster"
 
 msgid "Jobs Posted"
-msgstr "Jobb Postat"
+msgstr "Publicerade tjänster"
 
 msgid "Jobs"
-msgstr "jobb"
+msgstr "Tjänster"
 
 msgid "Courses"
 msgstr "Kurser"
 
 msgid "Requests"
-msgstr "Begäran"
+msgstr "Ansökningar"
 
 msgid "Document"
-msgstr "Dokumentera"
+msgstr "Dokument"
 
 msgid "Management"
-msgstr "Förvaltning"
+msgstr "Hantering"
 
 msgid "Expense"
-msgstr "Bekostnad"
+msgstr "Utlägg"
 
 msgid "Permission"
-msgstr "Lov"
+msgstr "Behörighet"
 
 msgid "Permissions"
 msgstr "Behörigheter"
@@ -315,58 +316,58 @@ msgid "and"
 msgstr "och"
 
 msgid "Invoices"
-msgstr "fakturor"
+msgstr "Fakturor"
 
 msgid "Make a Payment"
-msgstr "Betala"
+msgstr "Gör en betalning"
 
 msgid "Switch Employee"
 msgstr "Byt anställd"
 
 msgid "Select The Employee to Switch Into"
-msgstr "Välj medarbetaren att byta till"
+msgstr "Välj vilken anställd du vill växla till"
 
 msgid "Close"
-msgstr "Stänga"
+msgstr "Stäng"
 
 msgid "My Profile"
 msgstr "Min profil"
 
 msgid "Edit Details"
-msgstr "Redigera detaljer"
+msgstr "Redigera uppgifter"
 
 msgid "View/Edit Profile"
-msgstr "Visa / Redigera Profil"
+msgstr "Visa/redigera profil"
 
 msgid "Punch In"
-msgstr "Slå in"
+msgstr "Stämpla in"
 
 msgid "or"
 msgstr "eller"
 
 msgid "Punch Out"
-msgstr "Punch Out"
+msgstr "Stämpla ut"
 
 msgid "Record Attendance"
-msgstr "Spela in närvaro"
+msgstr "Registrera närvaro"
 
 msgid "Pending Leaves"
-msgstr "Väntar på blad"
+msgstr "Väntande ledigheter"
 
 msgid "Check Leave Status"
-msgstr "Kontrollera lämningsstatus"
+msgstr "Kontrollera ledighetsstatus"
 
 msgid "Hours worked Last Week"
-msgstr "Timmar arbetade i förra veckan"
+msgstr "Arbetade timmar förra veckan"
 
 msgid "Update Time Sheet"
-msgstr "Uppdatera tidskriften"
+msgstr "Uppdatera tidrapport"
 
 msgid "My Projects"
 msgstr "Mina projekt"
 
 msgid "Projects Assigned"
-msgstr "Projekt Tilldelade"
+msgstr "Tilldelade projekt"
 
 msgid "More info"
 msgstr "Mer information"
@@ -375,19 +376,19 @@ msgid "Store"
 msgstr "Lagra"
 
 msgid "My Travel"
-msgstr "Min resa"
+msgstr "Mina tjänsteresor"
 
 msgid "My Expenses"
-msgstr "Mina utgifter"
+msgstr "Mina utlägg"
 
 msgid "Manage Expenses"
-msgstr "Hantera utgifter"
+msgstr "Hantera utlägg"
 
 msgid "ID"
 msgstr "ID"
 
 msgid "Name"
-msgstr "namn"
+msgstr "Namn"
 
 msgid "Address"
 msgstr "Adress"
@@ -402,22 +403,22 @@ msgid "Time Zone"
 msgstr "Tidszon"
 
 msgid "Parent Structure"
-msgstr "Föräldrastruktur"
+msgstr "Överordnad enhet"
 
 msgid "Details"
-msgstr "detaljer"
+msgstr "Detaljer"
 
 msgid "Heads"
-msgstr "Beger sig"
+msgstr "Chefer"
 
 msgid "Code"
-msgstr "Koda"
+msgstr "Kod"
 
 msgid "Job Title Code"
-msgstr "Jobbtitelkod"
+msgstr "Befattningskod"
 
 msgid "Job Title"
-msgstr "Jobbtitel"
+msgstr "Befattning"
 
 msgid "Description"
 msgstr "Beskrivning"
@@ -429,31 +430,31 @@ msgid "Currency"
 msgstr "Valuta"
 
 msgid "Min Salary"
-msgstr "Min lön"
+msgstr "Lägsta lön"
 
 msgid "Max Salary"
-msgstr "Max lön"
+msgstr "Högsta lön"
 
 msgid "Pay Grade Name"
-msgstr "Betalningsnamn"
+msgstr "Lönegradsnamn"
 
 msgid "Employment Status"
-msgstr "anställningsstatus"
+msgstr "Anställningsstatus"
 
 msgid "Coordinator"
 msgstr "Samordnare"
 
 msgid "Trainer"
-msgstr "Tränare"
+msgstr "Utbildare"
 
 msgid "Trainer Details"
-msgstr "Trainer detaljer"
+msgstr "Uppgifter om utbildare"
 
 msgid "Payment Type"
-msgstr "Betalnings typ"
+msgstr "Betalningstyp"
 
 msgid "Cost"
-msgstr "Kosta"
+msgstr "Kostnad"
 
 msgid "Status"
 msgstr "Status"
@@ -465,94 +466,94 @@ msgid "Scheduled Time"
 msgstr "Schemalagd tid"
 
 msgid "Assignment Due Date"
-msgstr "Uppdragets förfallodatum"
+msgstr "Sista inlämningsdatum"
 
 msgid "Delivery Method"
-msgstr "leverans metod"
+msgstr "Utbildningsform"
 
 msgid "Delivery Location"
-msgstr "Leveransplats"
+msgstr "Utbildningsplats"
 
 msgid "Attendance Type"
-msgstr "Närvarotyp"
+msgstr "Deltagandetyp"
 
 msgid "Attachment"
 msgstr "Bilaga"
 
 msgid "Training Certificate Required"
-msgstr "Utbildningscertifikat krävs"
+msgstr "Utbildningsintyg krävs"
 
 msgid "Employee"
 msgstr "Anställd"
 
 msgid "Training Session"
-msgstr "Träningspass"
+msgstr "Utbildningstillfälle"
 
 msgid "Contact Number"
 msgstr "Kontaktnummer"
 
 msgid "Contact Email"
-msgstr "Kontakta E-post"
+msgstr "Kontakt-e-post"
 
 msgid "Company Url"
-msgstr "Företagets Url"
+msgstr "Företagets webbadress"
 
 msgid "First Contact Date"
-msgstr "Första kontaktdatum"
+msgstr "Datum för första kontakt"
 
 msgid "Client"
-msgstr "Klient"
+msgstr "Kund"
 
 msgid "Project"
 msgstr "Projekt"
 
 msgid "Leave Name"
-msgstr "Lämna namn"
+msgstr "Ledighetsnamn"
 
 msgid "Leave Accrue Enabled"
-msgstr "Lämna upplupning aktiverad"
+msgstr "Intjänande av ledighet aktiverat"
 
 msgid "Leave Carried Forward"
-msgstr "Lämna Carried Framåt"
+msgstr "Överföring av ledighet"
 
 msgid "Leaves Per Year"
-msgstr "Löv per år"
+msgstr "Ledighetsdagar per år"
 
 msgid "Leaves Group"
-msgstr "Leaves Group"
+msgstr "Ledighetsgrupp"
 
 msgid "Leaves Per Leave Period"
-msgstr "Blad per lösenperiod"
+msgstr "Ledighetsdagar per ledighetsperiod"
 
 msgid "Admin can assign leave to employees"
-msgstr "Admin kan tilldela ledighet till anställda"
+msgstr "Administratören kan tilldela anställda ledighet"
 
 msgid "Employees can apply for this leave type"
-msgstr "Anställda kan ansöka om denna semesterort"
+msgstr "Anställda kan ansöka om den här ledighetstypen"
 
 msgid "Employees can apply beyond the current leave balance"
-msgstr "Anställda kan ansöka utöver den nuvarande semesterbalansen"
+msgstr "Anställda kan ansöka utöver aktuellt ledighetssaldo"
 
 msgid "Percentage of Leaves Carried Forward"
-msgstr "Procentandel av blad som transporteras framåt"
+msgstr "Andel ledighetsdagar som överförs (%)"
 
 msgid "Maximum Carried Forward Amount"
-msgstr "Maximalt framåtriktat belopp"
+msgstr "Högsta antal överförda dagar"
 
 msgid "Carried Forward Leave Availability Period"
-msgstr "Flyttas framåt Lämna ledighetsperioden"
+msgstr "Giltighetstid för överförd ledighet"
 
 msgid "Proportionate leaves on Joined Date"
-msgstr "Proportionella löv på anmälningsdatum"
+msgstr "Proportionell ledighet utifrån anställningsdatum"
 
 msgid "Send Notification Emails"
-msgstr "Skicka meddelande om e-post"
+msgstr "Skicka e-postaviseringar"
 
 msgid "Leave Group"
-msgstr "Lämna gruppen"
+msgstr "Ledighetsgrupp"
 
 msgid "Leave Color"
-msgstr "Lämna färg"
+msgstr "Färg för ledighet"
 
 msgid "Period Start"
 msgstr "Periodstart"
@@ -570,43 +571,43 @@ msgid "Date"
 msgstr "Datum"
 
 msgid "Leave Type"
-msgstr "Lämna typ"
+msgstr "Ledighetstyp"
 
 msgid "Propotionate leaves on Joined Date"
-msgstr "Propotionate lämnar på Inledningsdatum"
+msgstr "Proportionell ledighet utifrån anställningsdatum"
 
 msgid "Leaves Period"
-msgstr "Lövperiod"
+msgstr "Ledighetsperiod"
 
 msgid "Leave Amount"
-msgstr "Lämna belopp"
+msgstr "Antal ledighetsdagar"
 
 msgid "Leave Period"
-msgstr "Lämningsperiod"
+msgstr "Ledighetsperiod"
 
 msgid "Note"
-msgstr "Notera"
+msgstr "Anteckning"
 
 msgid "All Employees"
 msgstr "Alla anställda"
 
 msgid "All Leave Types"
-msgstr "Alla lämna typer"
+msgstr "Alla ledighetstyper"
 
 msgid "Loan Type"
-msgstr "Låntyp"
+msgstr "Lånetyp"
 
 msgid "Loan Start Date"
-msgstr "Lånets startdatum"
+msgstr "Startdatum för lån"
 
 msgid "Loan Period (Months)"
-msgstr "Lånperiod (månader)"
+msgstr "Låneperiod (månader)"
 
 msgid "Amount"
 msgstr "Belopp"
 
 msgid "Last Installment Date"
-msgstr "Senast avbetalningsdatum"
+msgstr "Datum för sista avbetalning"
 
 msgid "Loan Amount"
 msgstr "Lånebelopp"
@@ -642,10 +643,10 @@ msgid "Ethnicity"
 msgstr "Etnicitet"
 
 msgid "Immigration Status"
-msgstr "Invandringsstatus"
+msgstr "Uppehållsstatus"
 
 msgid "SSN/NRIC"
-msgstr "SSN / NRIC"
+msgstr "Personnummer (SSN/NRIC)"
 
 msgid "NIC"
 msgstr "NIC"
@@ -654,25 +655,25 @@ msgid "Other ID"
 msgstr "Annat ID"
 
 msgid "Driving License No"
-msgstr "Körkort nr"
+msgstr "Körkortsnummer"
 
 msgid "Pay Grade"
 msgstr "Lönegrad"
 
 msgid "Work Station Id"
-msgstr "Arbetsstationens ID"
+msgstr "Arbetsstations-ID"
 
 msgid "Address Line 1"
-msgstr "Adress Linje 1"
+msgstr "Adressrad 1"
 
 msgid "Address Line 2"
-msgstr "Adress Linje 2"
+msgstr "Adressrad 2"
 
 msgid "City"
-msgstr "Stad"
+msgstr "Ort"
 
 msgid "Province"
-msgstr "Provins"
+msgstr "Län / provins"
 
 msgid "Postal/Zip Code"
 msgstr "Postnummer"
@@ -684,16 +685,16 @@ msgid "Mobile Phone"
 msgstr "Mobiltelefon"
 
 msgid "Work Phone"
-msgstr "Jobbtelefon"
+msgstr "Arbetstelefon"
 
 msgid "Work Email"
-msgstr "Arbets Email"
+msgstr "Arbets-e-post"
 
 msgid "Private Email"
 msgstr "Privat e-post"
 
 msgid "Joined Date"
-msgstr "Anslutningsdatum"
+msgstr "Anställningsdatum"
 
 msgid "Confirmation Date"
 msgstr "Bekräftelsedatum"
@@ -705,22 +706,22 @@ msgid "Department"
 msgstr "Avdelning"
 
 msgid "Supervisor"
-msgstr "Handledare"
+msgstr "Närmaste chef"
 
 msgid "Indirect Supervisors"
-msgstr "Indirekta tillsynsmyndigheter"
+msgstr "Indirekta chefer"
 
 msgid "First Level Approver"
-msgstr "Första nivå godkännare"
+msgstr "Godkännare nivå 1"
 
 msgid "Second Level Approver"
-msgstr "Andra nivå godkännare"
+msgstr "Godkännare nivå 2"
 
 msgid "Third Level Approver"
-msgstr "Tredje nivå godkännare"
+msgstr "Godkännare nivå 3"
 
 msgid "Notes"
-msgstr "anteckningar"
+msgstr "Anteckningar"
 
 msgid "Time (GMT)"
 msgstr "Tid (GMT)"
@@ -732,31 +733,31 @@ msgid "IP Address"
 msgstr "IP-adress"
 
 msgid "Logged In Employee"
-msgstr "Inloggad Medarbetare"
+msgstr "Inloggad anställd"
 
 msgid "Skill"
-msgstr "Skicklighet"
+msgstr "Färdighet"
 
 msgid "Qualification"
-msgstr "Kompetens"
+msgstr "Kvalifikation"
 
 msgid "Institute"
-msgstr "Inleda"
+msgstr "Lärosäte"
 
 msgid "Start Date"
-msgstr "Start datum"
+msgstr "Startdatum"
 
 msgid "Completed On"
-msgstr "Avslutad på"
+msgstr "Slutförd den"
 
 msgid "Certification"
-msgstr "certifiering"
+msgstr "Certifiering"
 
 msgid "Granted On"
-msgstr "Beviljas på"
+msgstr "Utfärdad den"
 
 msgid "Valid Thru"
-msgstr "Giltig till och med"
+msgstr "Giltig t.o.m."
 
 msgid "Language"
 msgstr "Språk"
@@ -765,7 +766,7 @@ msgid "Reading"
 msgstr "Läsning"
 
 msgid "Speaking"
-msgstr "Tala"
+msgstr "Tal"
 
 msgid "Writing"
 msgstr "Skrift"
@@ -774,7 +775,7 @@ msgid "Understanding"
 msgstr "Förståelse"
 
 msgid "Date Added"
-msgstr "datum tillagt"
+msgstr "Tillagd den"
 
 msgid "Valid Until"
 msgstr "Giltig till"
@@ -783,16 +784,16 @@ msgid "Relationship"
 msgstr "Relation"
 
 msgid "Id Number"
-msgstr "Id nummer"
+msgstr "ID-nummer"
 
 msgid "All Job Titles"
-msgstr "Alla jobbtitel"
+msgstr "Alla befattningar"
 
 msgid "All Departments"
 msgstr "Alla avdelningar"
 
 msgid "Anyone"
-msgstr "Någon"
+msgstr "Vem som helst"
 
 msgid "Field"
 msgstr "Fält"
@@ -804,28 +805,28 @@ msgid "New Value"
 msgstr "Nytt värde"
 
 msgid "Modified By"
-msgstr "Modifierad av"
+msgstr "Ändrad av"
 
 msgid "Created"
 msgstr "Skapad"
 
 msgid "Notify Expiry"
-msgstr "Meddela utgången"
+msgstr "Avisera om utgångsdatum"
 
 msgid "Notify Expiry Before One Month"
-msgstr "Meddela utgången före en månad"
+msgstr "Avisera en månad före utgångsdatum"
 
 msgid "Notify Expiry Before One Week"
-msgstr "Meddela upphörande före en vecka"
+msgstr "Avisera en vecka före utgångsdatum"
 
 msgid "Notify Expiry Before One Day"
-msgstr "Meddela utgången före en dag"
+msgstr "Avisera en dag före utgångsdatum"
 
 msgid "Travel Type"
-msgstr "Rese typ"
+msgstr "Resetyp"
 
 msgid "Purpose of Travel"
-msgstr "Mening med resa"
+msgstr "Syfte med tjänsteresan"
 
 msgid "Travel From"
 msgstr "Resa från"
@@ -834,46 +835,46 @@ msgid "Travel To"
 msgstr "Resa till"
 
 msgid "Travel Date"
-msgstr "Resedatum"
+msgstr "Avresedatum"
 
 msgid "Return Date"
-msgstr "Återlämningsdatum"
+msgstr "Hemresedatum"
 
 msgid "Total Funding Proposed"
-msgstr "Totalt finansierat förslag"
+msgstr "Föreslagen totalkostnad"
 
 msgid "Itinerary / Cab Receipt"
-msgstr "Resväg / hyttmottagning"
+msgstr "Resplan / taxikvitto"
 
 msgid "Other Attachment 1"
-msgstr "Annan bilaga 1"
+msgstr "Övrig bilaga 1"
 
 msgid "Other Attachment 2"
-msgstr "Annan bilaga 2"
+msgstr "Övrig bilaga 2"
 
 msgid "Payment Method"
 msgstr "Betalningsmetod"
 
 msgid "Transaction / Ref No"
-msgstr "Transaktion / Ref nr"
+msgstr "Transaktions-/referensnr"
 
 msgid "Payee"
 msgstr "Betalningsmottagare"
 
 msgid "Expense Category"
-msgstr "Kostnadskategori"
+msgstr "Utläggskategori"
 
 msgid "Receipt"
-msgstr "Mottagande"
+msgstr "Kvitto"
 
 msgid "Time-In"
-msgstr "Time-In"
+msgstr "Instämpling"
 
 msgid "Time-Out"
-msgstr "Paus"
+msgstr "Utstämpling"
 
 msgid "Clocked In Status"
-msgstr "Klockad i status"
+msgstr "Instämplingsstatus"
 
 msgid "End Date"
 msgstr "Slutdatum"
@@ -888,13 +889,13 @@ msgid "End Time"
 msgstr "Sluttid"
 
 msgid "Leave Status"
-msgstr "Lämna status"
+msgstr "Ledighetsstatus"
 
 msgid "Select Client"
-msgstr "Välj Client"
+msgstr "Välj kund"
 
 msgid "Not Selected"
-msgstr "Ej valt"
+msgstr "Ej vald"
 
 msgid "Or Project"
 msgstr "Eller projekt"
@@ -903,7 +904,7 @@ msgid "All Projects"
 msgstr "Alla projekt"
 
 msgid "All Status"
-msgstr "All status"
+msgstr "Alla statusar"
 
 msgid "Value"
 msgstr "Värde"
@@ -915,7 +916,7 @@ msgid "User Name"
 msgstr "Användarnamn"
 
 msgid "Authentication Email"
-msgstr "Autentiseringsadress"
+msgstr "E-post för autentisering"
 
 msgid "User Level"
 msgstr "Användarnivå"
@@ -939,13 +940,13 @@ msgid "Group"
 msgstr "Grupp"
 
 msgid "Order"
-msgstr "Beställa"
+msgstr "Ordning"
 
 msgid "Path"
-msgstr "Väg"
+msgstr "Sökväg"
 
 msgid "Label"
-msgstr "Märka"
+msgstr "Etikett"
 
 msgid "User Levels"
 msgstr "Användarnivåer"
@@ -957,19 +958,19 @@ msgid "All Modules"
 msgstr "Alla moduler"
 
 msgid "Invoice Period Start"
-msgstr "Faktura Period Start"
+msgstr "Start för fakturaperiod"
 
 msgid "Invoice Period End"
-msgstr "Faktura Period Slut"
+msgstr "Slut för fakturaperiod"
 
 msgid "Due date"
 msgstr "Förfallodatum"
 
 msgid "Url"
-msgstr "url"
+msgstr "URL"
 
 msgid "Original Text"
-msgstr "Original text"
+msgstr "Originaltext"
 
 msgid "Mapped Text"
 msgstr "Mappad text"
@@ -984,7 +985,7 @@ msgid "Field Label"
 msgstr "Fältetikett"
 
 msgid "Validation"
-msgstr "Godkännande"
+msgstr "Validering"
 
 msgid "Field Options"
 msgstr "Fältalternativ"
@@ -993,16 +994,16 @@ msgid "Priority"
 msgstr "Prioritet"
 
 msgid "Display Section"
-msgstr "Display avsnitt"
+msgstr "Visningsavsnitt"
 
 msgid "Salary Component Type"
-msgstr "Lönkomponenttyp"
+msgstr "Lönekomponenttyp"
 
 msgid "Salary Component"
-msgstr "Lönkomponent"
+msgstr "Lönekomponent"
 
 msgid "Pay Frequency"
-msgstr "Betalfrekvens"
+msgstr "Utbetalningsfrekvens"
 
 msgid "Calculation Group"
 msgstr "Beräkningsgrupp"
@@ -1011,19 +1012,19 @@ msgid "None"
 msgstr "Ingen"
 
 msgid "Calculation Exemptions"
-msgstr "Beräkningsbefrielser"
+msgstr "Beräkningsundantag"
 
 msgid "Calculations Assigned"
-msgstr "Beräkningar Tilldelade"
+msgstr "Tilldelade beräkningar"
 
 msgid "Date Start"
-msgstr "Datum Start"
+msgstr "Startdatum"
 
 msgid "Date End"
-msgstr "Datum Slut"
+msgstr "Slutdatum"
 
 msgid "Payslip Template"
-msgstr "Payslip Mall"
+msgstr "Mall för lönespecifikation"
 
 msgid "Payroll Columns"
 msgstr "Lönekolumner"
@@ -1032,7 +1033,7 @@ msgid "Calculation Method"
 msgstr "Beräkningsmetod"
 
 msgid "Editable"
-msgstr "redigerbar"
+msgstr "Redigerbar"
 
 msgid "Enabled"
 msgstr "Aktiverad"
@@ -1041,34 +1042,34 @@ msgid "Predefined Calculations"
 msgstr "Fördefinierade beräkningar"
 
 msgid "Salary Components"
-msgstr "Lönkomponenter"
+msgstr "Lönekomponenter"
 
 msgid "Columns to Add"
-msgstr "Kolumner att lägga till"
+msgstr "Kolumner att addera"
 
 msgid "Columns to Subtract"
 msgstr "Kolumner att subtrahera"
 
 msgid "Column Order"
-msgstr "Kolumnorder"
+msgstr "Kolumnordning"
 
 msgid "Default Value"
 msgstr "Standardvärde"
 
 msgid "Calculation Columns"
-msgstr "Beräkningskolonner"
+msgstr "Beräkningskolumner"
 
 msgid "Function"
-msgstr "Fungera"
+msgstr "Funktion"
 
 msgid "Payroll Report Column"
-msgstr "Löneskalans kolumn"
+msgstr "Kolumn i lönerapport"
 
 msgid "Calculation Process"
 msgstr "Beräkningsprocess"
 
 msgid "Payslip Fields"
-msgstr "Payslip Fields"
+msgstr "Fält på lönespecifikation"
 
 msgid "Payroll Column"
 msgstr "Lönekolumn"
@@ -1077,13 +1078,13 @@ msgid "Text"
 msgstr "Text"
 
 msgid "Lower Limit Condition"
-msgstr "Nedre gränsvärdet"
+msgstr "Villkor för undre gräns"
 
 msgid "Lower Limit"
-msgstr "Lägre gräns"
+msgstr "Undre gräns"
 
 msgid "Upper Limit Condition"
-msgstr "Övre gräns"
+msgstr "Villkor för övre gräns"
 
 msgid "Upper Limit"
 msgstr "Övre gräns"
@@ -1092,61 +1093,61 @@ msgid "Column"
 msgstr "Kolumn"
 
 msgid "Job Code"
-msgstr "Jobbkod"
+msgstr "Tjänstekod"
 
 msgid "Short Description"
-msgstr "kort beskrivning"
+msgstr "Kort beskrivning"
 
 msgid "Requirements"
 msgstr "Krav"
 
 msgid "Benefits"
-msgstr "fördelar"
+msgstr "Förmåner"
 
 msgid "Employment Type"
-msgstr "Anställnings typ"
+msgstr "Anställningsform"
 
 msgid "Any Employment Type"
-msgstr "Eventuell anställningstyp"
+msgstr "Valfri anställningsform"
 
 msgid "Experience Level"
 msgstr "Erfarenhetsnivå"
 
 msgid "Any Experience Level"
-msgstr "Eventuella erfarenhetsnivåer"
+msgstr "Valfri erfarenhetsnivå"
 
 msgid "Job Function"
-msgstr "Jobb Funktion"
+msgstr "Yrkesområde"
 
 msgid "Any Job Function"
-msgstr "Alla jobbfunktioner"
+msgstr "Valfritt yrkesområde"
 
 msgid "Education Level"
-msgstr "utbildningsnivå"
+msgstr "Utbildningsnivå"
 
 msgid "Any Education Level"
-msgstr "Alla utbildningsnivåer"
+msgstr "Valfri utbildningsnivå"
 
 msgid "Show Salary"
-msgstr "Visa Lön"
+msgstr "Visa lön"
 
 msgid "Salary Min"
-msgstr "Lön Min"
+msgstr "Lägsta lön"
 
 msgid "Salary Max"
-msgstr "Lön Max"
+msgstr "Högsta lön"
 
 msgid "Keywords"
 msgstr "Nyckelord"
 
 msgid "Closing Date"
-msgstr "Slutdatum"
+msgstr "Sista ansökningsdag"
 
 msgid "Image"
 msgstr "Bild"
 
 msgid "Display Type"
-msgstr "Bildskärmstyp"
+msgstr "Visningstyp"
 
 msgid "Profile Image"
 msgstr "Profilbild"
@@ -1155,103 +1156,103 @@ msgid "Telephone"
 msgstr "Telefon"
 
 msgid "Resume Title"
-msgstr "Återuppta Titel"
+msgstr "CV-titel"
 
 msgid "Resume"
-msgstr "Återuppta"
+msgstr "CV"
 
 msgid "Resume Headline"
-msgstr "Fortsätt rubrik"
+msgstr "CV-rubrik"
 
 msgid "Profile Summary"
-msgstr "profil Sammanfattning"
+msgstr "Profilsammanfattning"
 
 msgid "Work History"
-msgstr "Jobbhistorik"
+msgstr "Arbetslivserfarenhet"
 
 msgid "Education"
 msgstr "Utbildning"
 
 msgid "Skills"
-msgstr "Kompetens"
+msgstr "Färdigheter"
 
 msgid "Referees"
-msgstr "domare"
+msgstr "Referenser"
 
 msgid "From Year"
 msgstr "Från år"
 
 msgid "From Month"
-msgstr "Från Månad"
+msgstr "Från månad"
 
 msgid "To Year"
 msgstr "Till år"
 
 msgid "To Month"
-msgstr "Till månaden"
+msgstr "Till månad"
 
 msgid "Currently Work Here"
-msgstr "För närvarande arbetar här"
+msgstr "Arbetar här för närvarande"
 
 msgid "Degree/Diploma"
-msgstr "Examensbevis"
+msgstr "Examen/diplom"
 
 msgid "Currently Studying"
-msgstr "Studerar för tillfället"
+msgstr "Studerar för närvarande"
 
 msgid "Skill Level"
-msgstr "Skicklighetsnivå"
+msgstr "Färdighetsnivå"
 
 msgid "Last Used Year"
-msgstr "Senast använt år"
+msgstr "Senast använd (år)"
 
 msgid "Last Used Month"
-msgstr "Senast använda månaden"
+msgstr "Senast använd (månad)"
 
 msgid "Years of Experience"
 msgstr "År av erfarenhet"
 
 msgid "Designation"
-msgstr "Beteckning"
+msgstr "Befattning"
 
 msgid "Phone"
 msgstr "Telefon"
 
 msgid "Job"
-msgstr "Jobb"
+msgstr "Tjänst"
 
 msgid "Candidate"
 msgstr "Kandidat"
 
 msgid "Referred By"
-msgstr "Refererad av"
+msgstr "Rekommenderad av"
 
 msgid "Leave Start Date"
-msgstr "Lämna startdatum"
+msgstr "Startdatum för ledighet"
 
 msgid "Leave End Date"
-msgstr "Lämna slutdatum"
+msgstr "Slutdatum för ledighet"
 
 msgid "Reason"
-msgstr "Anledning"
+msgstr "Orsak"
 
 msgid "Available Leaves"
-msgstr "Tillgängliga löv"
+msgstr "Tillgängliga ledighetsdagar"
 
 msgid "Approved Leaves"
-msgstr "Godkända blad"
+msgstr "Godkända ledighetsdagar"
 
 msgid "Rejected Leaves"
-msgstr "Avvisade blad"
+msgstr "Avslagna ledighetsdagar"
 
 msgid "Leaves to be Accrued"
-msgstr "Löv att upplupa"
+msgstr "Ledighetsdagar att tjäna in"
 
 msgid "Leaves Carried Forward"
-msgstr "Bladen transporteras framåt"
+msgstr "Överförda ledighetsdagar"
 
 msgid "Apply Leave"
-msgstr "Ansök Lämna"
+msgstr "Ansök om ledighet"
 
 msgid "Filter"
 msgstr "Filtrera"
@@ -1272,55 +1273,55 @@ msgid "To"
 msgstr "Till"
 
 msgid "Created (GMT)"
-msgstr "Skapat (GMT)"
+msgstr "Skapad (GMT)"
 
 msgid "Download"
 msgstr "Ladda ner"
 
 msgid "Submit"
-msgstr "Lämna"
+msgstr "Skicka"
 
 msgid "Upload"
 msgstr "Ladda upp"
 
 msgid "Remove"
-msgstr "Avlägsna"
+msgstr "Ta bort"
 
 msgid "Add"
 msgstr "Lägg till"
 
 msgid "Reset"
-msgstr "Återställa"
+msgstr "Återställ"
 
 msgid "Add Time Entry"
-msgstr "Lägg till tidsinmatning"
+msgstr "Lägg till tidsregistrering"
 
 msgid "Current Clocked In Status"
-msgstr "Aktuell klockad i status"
+msgstr "Aktuell instämplingsstatus"
 
 msgid "Attendance entry should be within a single day"
-msgstr "Deltagande bör vara inom en enda dag"
+msgstr "En närvaroregistrering måste ligga inom en och samma dag"
 
 msgid "Account Balance"
-msgstr "Kontobalans"
+msgstr "Kontosaldo"
 
 msgid "Plan"
-msgstr "Planen"
+msgstr "Abonnemang"
 
 msgid "Transactions"
-msgstr "transaktioner"
+msgstr "Transaktioner"
 
 msgid "Applications"
-msgstr "tillämpningar"
+msgstr "Ansökningar"
 
 msgid "Attendance Graph"
-msgstr "Närvaro graf"
+msgstr "Närvarodiagram"
 
 msgid "Hours in Office vs Hours Worked Graph"
-msgstr "Hours in Office vs Hours Worked Graph"
+msgstr "Diagram: timmar på kontoret jämfört med arbetade timmar"
 
 msgid "Company Graph"
-msgstr "Företagsdiagram"
+msgstr "Organisationsschema"
 
 msgid "Company Documents"
 msgstr "Företagsdokument"
@@ -1329,55 +1330,55 @@ msgid "Document Types"
 msgstr "Dokumenttyper"
 
 msgid "Employee Documents"
-msgstr "Medarbetarhandlingar"
+msgstr "Anställdas dokument"
 
 msgid "Employee Basic Details"
-msgstr "Medarbetarnas grundläggande detaljer"
+msgstr "Grunduppgifter om anställda"
 
 msgid "Employees (Direct Reports)"
-msgstr "Anställda (Direktrapporter)"
+msgstr "Anställda (direkt underställda)"
 
 msgid "Certifications"
 msgstr "Certifieringar"
 
 msgid "Languages"
-msgstr "språk"
+msgstr "Språk"
 
 msgid "Deactivated Employees"
-msgstr "Deaktiverade anställda"
+msgstr "Inaktiverade anställda"
 
 msgid "Temporarily Deactivated Employees"
-msgstr "Tillfälligt avaktiverade anställda"
+msgstr "Tillfälligt inaktiverade anställda"
 
 msgid "Terminated Employee Data"
-msgstr "Avslutade anställda data"
+msgstr "Data för avslutade anställningar"
 
 msgid "Employee Saved Successfully"
-msgstr "Medarbetare sparad framgångsrikt"
+msgstr "Anställd har sparats"
 
 msgid "Employee needs a User to login to IceHrm. Do you want to create a user for this employee now?"
-msgstr "Anställd behöver en användare för att logga in på IceHrm. Vill du skapa en användare för den här anställde nu?"
+msgstr "Den anställde behöver ett användarkonto för att logga in i IceHrm. Vill du skapa ett användarkonto för den här anställde nu?"
 
 msgid "You can do this later through Users module if required."
-msgstr "Du kan göra det senare genom användarmodulen om det behövs."
+msgstr "Du kan göra det senare via modulen Användare vid behov."
 
 msgid "Expenses Categories"
-msgstr "Utgifter Kategorier"
+msgstr "Utläggskategorier"
 
 msgid "Payment Methods"
 msgstr "Betalningsmetoder"
 
 msgid "Employee Expenses"
-msgstr "Anställningsutgifter"
+msgstr "Anställdas utlägg"
 
 msgid "Salary Component Types"
-msgstr "Lönkomponenttyper"
+msgstr "Lönekomponenttyper"
 
 msgid "Employee Salary Components"
 msgstr "Anställdas lönekomponenter"
 
 msgid "Company Payroll"
-msgstr "Företagslön"
+msgstr "Företagets lönehantering"
 
 msgid "Calculation Groups"
 msgstr "Beräkningsgrupper"
@@ -1386,241 +1387,241 @@ msgid "Calculation Methods"
 msgstr "Beräkningsmetoder"
 
 msgid "Payslip Templates"
-msgstr "Payslip Mallar"
+msgstr "Mallar för lönespecifikationer"
 
 msgid "Edit Employment Types"
-msgstr "Redigera sysselsättningstyper"
+msgstr "Redigera anställningsformer"
 
 msgid "Edit Experience Levels"
 msgstr "Redigera erfarenhetsnivåer"
 
 msgid "Edit Job Functions"
-msgstr "Redigera jobbfunktioner"
+msgstr "Redigera yrkesområden"
 
 msgid "Edit Education Levels"
 msgstr "Redigera utbildningsnivåer"
 
 msgid "Edit Benefits"
-msgstr "Ändra fördelar"
+msgstr "Redigera förmåner"
 
 msgid "Application"
 msgstr "Ansökan"
 
 msgid "Job Titles"
-msgstr "Jobb titlar"
+msgstr "Befattningar"
 
 msgid "Pay Grades"
-msgstr "Betala betyg"
+msgstr "Lönegrader"
 
 msgid "Training Sessions"
-msgstr "Träningspass"
+msgstr "Utbildningstillfällen"
 
 msgid "Employee Training Sessions"
-msgstr "Medarbetarutbildningar"
+msgstr "Anställdas utbildningstillfällen"
 
 msgid "Clients"
-msgstr "kunder"
+msgstr "Kunder"
 
 msgid "Employee Projects"
-msgstr "Medarbetarprojekt"
+msgstr "Anställdas projekt"
 
 msgid "Leave Types"
-msgstr "Lämna typer"
+msgstr "Ledighetstyper"
 
 msgid "Work Week"
 msgstr "Arbetsvecka"
 
 msgid "Holidays"
-msgstr "Högtider"
+msgstr "Helgdagar"
 
 msgid "Leave Rules"
-msgstr "Lämna regler"
+msgstr "Ledighetsregler"
 
 msgid "Paid Time Off"
 msgstr "Betald ledighet"
 
 msgid "Leave Groups"
-msgstr "Lämna grupper"
+msgstr "Ledighetsgrupper"
 
 msgid "Edit Leave Groups"
-msgstr "Redigera lämna grupper"
+msgstr "Redigera ledighetsgrupper"
 
 msgid "Leave Group Employees"
-msgstr "Lämna koncernens anställda"
+msgstr "Anställda i ledighetsgrupper"
 
 msgid "Employee Leave List"
-msgstr "Anställdslista"
+msgstr "Anställdas ledighetslista"
 
 msgid "Loan Types"
-msgstr "Låntyper"
+msgstr "Lånetyper"
 
 msgid "Employee Loans"
-msgstr "Anställda Lån"
+msgstr "Anställdas lån"
 
 msgid "Travel Requests"
-msgstr "Travel Requests"
+msgstr "Reseansökningar"
 
 msgid "Overtime Categories"
 msgstr "Övertidskategorier"
 
 msgid "Leave / PTO"
-msgstr "Lämna / PTO"
+msgstr "Ledighet / betald ledighet"
 
 msgid "Other"
-msgstr "Andra"
+msgstr "Övrigt"
 
 msgid "Modules"
-msgstr "moduler"
+msgstr "Moduler"
 
 msgid "Countries"
 msgstr "Länder"
 
 msgid "Provinces"
-msgstr "provinser"
+msgstr "Län och provinser"
 
 msgid "Currency Types"
-msgstr "Valuta Typer"
+msgstr "Valutatyper"
 
 msgid "Employee Custom Fields"
-msgstr "Anställda anpassade fält"
+msgstr "Anpassade fält för anställda"
 
 msgid "Employee Field Names"
-msgstr "Anställningsfältnamn"
+msgstr "Fältnamn för anställda"
 
 msgid "My Details"
-msgstr "Mina detaljer"
+msgstr "Mina uppgifter"
 
 msgid "All My Leaves"
-msgstr "Alla mina löv"
+msgstr "Alla mina ledigheter"
 
 msgid "Leave Entitlement"
-msgstr "Lämna rätten"
+msgstr "Ledighetsrätt"
 
 msgid "Approved Leave"
-msgstr "Godkänt avgång"
+msgstr "Godkänd ledighet"
 
 msgid "Pending Leave"
-msgstr "Avvaktande Lämna"
+msgstr "Väntande ledighet"
 
 msgid "Subordinate Leave"
-msgstr "Underordnad ledighet"
+msgstr "Underställdas ledighet"
 
 msgid "Cancellation Requests"
-msgstr "Avbeställningsbegäran"
+msgstr "Begäran om avbokning"
 
 msgid "Approval Requests"
-msgstr "Godkännandeanmälan"
+msgstr "Begäran om godkännande"
 
 msgid "Approved TimeSheets"
-msgstr "Godkända tidsschema"
+msgstr "Godkända tidrapporter"
 
 msgid "All My TimeSheets"
-msgstr "Alla mina TimeSheets"
+msgstr "Alla mina tidrapporter"
 
 msgid "Pending TimeSheets"
-msgstr "Väntar på TimeSheets"
+msgstr "Väntande tidrapporter"
 
 msgid "Subordinate TimeSheets"
-msgstr "Underordnade tidsschema"
+msgstr "Underställdas tidrapporter"
 
 msgid "Approved Attendance Sheets"
-msgstr "Godkända deltagande ark"
+msgstr "Godkända närvarolistor"
 
 msgid "All My Attendance Sheets"
-msgstr "Alla mina deltagande ark"
+msgstr "Alla mina närvarolistor"
 
 msgid "Pending Attendance Sheets"
-msgstr "Väntar på deltagande ark"
+msgstr "Väntande närvarolistor"
 
 msgid "Subordinate Attendance Sheets"
-msgstr "Underordnat deltagande ark"
+msgstr "Underställdas närvarolistor"
 
 msgid "Subordinate Overtime Requests"
-msgstr "Underordnade övertidsförfrågningar"
+msgstr "Underställdas övertidsansökningar"
 
 msgid "Overtime Request Approval"
-msgstr "Övertidsförfrågan godkännande"
+msgstr "Godkännande av övertidsansökningar"
 
 msgid "My Training Sessions"
-msgstr "Mina träningssessioner"
+msgstr "Mina utbildningstillfällen"
 
 msgid "All Training Sessions"
-msgstr "Alla träningssessioner"
+msgstr "Alla utbildningstillfällen"
 
 msgid "Training Sessions of Direct Reports"
-msgstr "Utbildnings sessioner av direktrapporter"
+msgstr "Utbildningstillfällen för direkt underställda"
 
 msgid "Subordinate Travel Requests"
-msgstr "Underordnad reseanmälan"
+msgstr "Underställdas reseansökningar"
 
 msgid "Travel Request Approval"
-msgstr "Travel Request Approval"
+msgstr "Godkännande av reseansökningar"
 
 msgid "Subordinate Expenses"
-msgstr "Underliggande kostnader"
+msgstr "Underställdas utlägg"
 
 msgid "Expenses Approval"
-msgstr "Kostnader Godkännande"
+msgstr "Godkännande av utlägg"
 
 msgid "Loans Taken"
-msgstr "Lån som tagits"
+msgstr "Tagna lån"
 
 msgid "Change Leave Status"
 msgstr "Ändra ledighetsstatus"
 
 msgid "Status Change Note"
-msgstr "Status Ändra Not"
+msgstr "Anteckning vid statusändring"
 
 msgid "Leave Summary"
-msgstr "Lämna sammanfattning"
+msgstr "Sammanfattning av ledighet"
 
 msgid "Approved Leave Count"
-msgstr "Godkänd avstånd"
+msgstr "Antal godkända ledighetsdagar"
 
 msgid "Pending Leave Count"
-msgstr "Avvaktad ledighet"
+msgstr "Antal väntande ledighetsdagar"
 
 msgid "Available Leave Count"
-msgstr "Tillgänglig ledighet"
+msgstr "Antal tillgängliga ledighetsdagar"
 
 msgid "Leave Dates"
-msgstr "Lämna datum"
+msgstr "Ledighetsdatum"
 
 msgid "Leave Date"
-msgstr "Lämna datum"
+msgstr "Ledighetsdatum"
 
 msgid "Leave Notes"
-msgstr "Lämna anteckningar"
+msgstr "Anteckningar om ledighet"
 
 msgid "Apply"
-msgstr "Tillämpa"
+msgstr "Ansök"
 
 msgid "Back"
 msgstr "Tillbaka"
 
 msgid "Hours in Time Sheets"
-msgstr "Hours in Time Sheets"
+msgstr "Timmar i tidrapporter"
 
 msgid "HR form"
-msgstr "HR-form"
+msgstr "HR-formulär"
 
 msgid "HR Form Management"
-msgstr "HR Form Management"
+msgstr "Hantering av HR-formulär"
 
 msgid "Form Name"
-msgstr "Form Namn"
+msgstr "Formulärnamn"
 
 msgid "Fields"
-msgstr "Fields"
+msgstr "Fält"
 
 msgid "Employee Froms"
-msgstr "Anställd Froms"
+msgstr "Formulär för anställda"
 
 msgid "Share Departments"
-msgstr "Dela avdelningar"
+msgstr "Dela med avdelningar"
 
 msgid "Share Employees"
-msgstr "Dela medarbetare"
+msgstr "Dela med anställda"
 
 msgid "Data Importers"
 msgstr "Dataimportörer"
@@ -1629,13 +1630,13 @@ msgid "Data Import Files"
 msgstr "Dataimportfiler"
 
 msgid "Data Type"
-msgstr "Data typ"
+msgstr "Datatyp"
 
 msgid "Columns"
-msgstr "kolumner"
+msgstr "Kolumner"
 
 msgid "Field Title"
-msgstr "Fälttitel"
+msgstr "Fältrubrik"
 
 msgid "Depends On"
 msgstr "Beror på"
@@ -1644,13 +1645,13 @@ msgid "Depends On Field"
 msgstr "Beror på fält"
 
 msgid "is Key Field"
-msgstr "är nyckelfältet"
+msgstr "Är nyckelfält"
 
 msgid "is ID Field"
-msgstr "är ID-fält"
+msgstr "Är ID-fält"
 
 msgid "Data Import Definitions"
-msgstr "Data Import Definitioner"
+msgstr "Definitioner för dataimport"
 
 msgid "File to Import"
 msgstr "Fil att importera"
@@ -1662,37 +1663,37 @@ msgid "Time and Attendance"
 msgstr "Tid och närvaro"
 
 msgid "Leave Timeline"
-msgstr "Lämna tidslinje"
+msgstr "Tidslinje för ledighet"
 
 msgid "Insights"
-msgstr "Insights"
+msgstr "Insikter"
 
 msgid "Api Access"
-msgstr "Api Access"
+msgstr "API-åtkomst"
 
 msgid "Change User Password"
-msgstr "Ändra användarlösenord"
+msgstr "Byt användarlösenord"
 
 msgid "New Password"
-msgstr "nytt lösenord"
+msgstr "Nytt lösenord"
 
 msgid "Confirm Password"
 msgstr "Bekräfta lösenord"
 
 msgid "Change Password"
-msgstr "Ändra lösenord"
+msgstr "Byt lösenord"
 
 msgid "Not Now"
 msgstr "Inte nu"
 
 msgid "Contact Information"
-msgstr "Kontakt information"
+msgstr "Kontaktuppgifter"
 
 msgid "Job Details"
-msgstr "Jobb detaljer"
+msgstr "Tjänsteuppgifter"
 
 msgid "Edit Info"
-msgstr "Redigera Info"
+msgstr "Redigera uppgifter"
 
 msgid "Upload Profile Image"
 msgstr "Ladda upp profilbild"
@@ -1701,10 +1702,10 @@ msgid "Delete Profile Image"
 msgstr "Ta bort profilbild"
 
 msgid "Direct Reports"
-msgstr "Direktrapporter"
+msgstr "Direkt underställda"
 
 msgid "Other Details"
-msgstr "Andra detaljer"
+msgstr "Övriga uppgifter"
 
 msgid "Family"
 msgstr "Familj"
@@ -1713,13 +1714,13 @@ msgid "Custom Fields"
 msgstr "Anpassade fält"
 
 msgid "Means of Transportation"
-msgstr "Transportmedel"
+msgstr "Färdsätt"
 
 msgid "Plane"
-msgstr "Plan"
+msgstr "Flyg"
 
 msgid "Rail"
-msgstr "Järnväg"
+msgstr "Tåg"
 
 msgid "Taxi"
 msgstr "Taxi"
@@ -1734,100 +1735,100 @@ msgid "Female"
 msgstr "Kvinna"
 
 msgid "Male"
-msgstr "Manlig"
+msgstr "Man"
 
 msgid "Active"
-msgstr "Aktiva"
+msgstr "Aktiv"
 
 msgid "Inactive"
 msgstr "Inaktiv"
 
 msgid "Draft"
-msgstr "Förslag"
+msgstr "Utkast"
 
 msgid "Not Clocked In"
-msgstr "Inte klockad i"
+msgstr "Ej instämplad"
 
 msgid "Clocked In"
-msgstr "Klockad In"
+msgstr "Instämplad"
 
 msgid "File"
 msgstr "Fil"
 
 msgid "Active Employee Report"
-msgstr "Aktiv medarbetarrapport"
+msgstr "Rapport över aktiva anställda"
 
 msgid "Employee Attendance Report"
-msgstr "Anställd närvaro rapport"
+msgstr "Närvarorapport för anställda"
 
 msgid "Employee Details Report"
-msgstr "Anställningsdetaljerrapport"
+msgstr "Rapport över anställdas uppgifter"
 
 msgid "Employee Leave Entitlement"
-msgstr "Medarbetarrättighet"
+msgstr "Anställdas ledighetsrätt"
 
 msgid "Employee Leaves Report"
-msgstr "Anställdbladsrapport"
+msgstr "Ledighetsrapport för anställda"
 
 msgid "Employee Time Entry Report"
-msgstr "Anställd tidsrapport"
+msgstr "Tidsregistreringsrapport för anställda"
 
 msgid "Employee Time Sheet Report"
-msgstr "Anställd tidrapport"
+msgstr "Tidrapport för anställda"
 
 msgid "Employee Time Tracking Report"
-msgstr "Anställd tidspårningsrapport"
+msgstr "Rapport över anställdas tidrapportering"
 
 msgid "Expense Report"
-msgstr "Kostnads ​​rapport"
+msgstr "Utläggsrapport"
 
 msgid "New Hires Employee Report"
-msgstr "Ny anställningsberättelse för anställda"
+msgstr "Rapport över nyanställda"
 
 msgid "Overtime Report"
 msgstr "Övertidsrapport"
 
 msgid "Overtime Request Report"
-msgstr "Övertidsförfrågningsrapport"
+msgstr "Rapport över övertidsansökningar"
 
 msgid "Overtime Summary Report"
-msgstr "Sammanfattningsrapport för övertid"
+msgstr "Sammanfattande övertidsrapport"
 
 msgid "Payroll Meta Data Export"
-msgstr "Lön Meta Data Export"
+msgstr "Export av lönemetadata"
 
 msgid "Terminated Employee Report"
-msgstr "Avslutad anställningsrapport"
+msgstr "Rapport över avslutade anställningar"
 
 msgid "Travel Request Report"
-msgstr "Travel Request Report"
+msgstr "Rapport över reseansökningar"
 
 msgid "Attendance Report"
-msgstr "Närvaro rapport"
+msgstr "Närvarorapport"
 
 msgid "Client Project Time Report"
-msgstr "Client Project Time Report"
+msgstr "Tidsrapport för kundprojekt"
 
 msgid "Download Payslips"
-msgstr "Ladda ner lönebetalningar"
+msgstr "Ladda ner lönespecifikationer"
 
 msgid "Leaves Report"
-msgstr "Bladrapport"
+msgstr "Ledighetsrapport"
 
 msgid "Time Entry Report"
-msgstr "Tidrapport"
+msgstr "Tidsregistreringsrapport"
 
 msgid "Time Sheet Report"
-msgstr "Tidrapport"
+msgstr "Rapport över tidrapporter"
 
 msgid "Time Tracking Report"
-msgstr "Tidspårningsrapport"
+msgstr "Rapport över tidrapportering"
 
 msgid "Data"
 msgstr "Data"
 
 msgid "Processed"
-msgstr "Bearbetade"
+msgstr "Bearbetad"
 
 msgid "Not Processed"
 msgstr "Ej bearbetad"
@@ -1836,43 +1837,43 @@ msgid "Elementary Proficiency"
 msgstr "Grundläggande kunskaper"
 
 msgid "Limited Working Proficiency"
-msgstr "Begränsad arbetsförmåga"
+msgstr "Begränsade yrkeskunskaper"
 
 msgid "Professional Working Proficiency"
-msgstr "Professionell arbetsfärdighet"
+msgstr "Goda yrkeskunskaper"
 
 msgid "Full Professional Proficiency"
-msgstr "Full yrkesskicklighet"
+msgstr "Mycket goda yrkeskunskaper"
 
 msgid "Native or Bilingual Proficiency"
-msgstr "Modersmåls-eller tvåspråkig nivå"
+msgstr "Modersmål eller tvåspråkig"
 
 msgid "Pending"
-msgstr "Avvaktan"
+msgstr "Väntande"
 
 msgid "Approved"
 msgstr "Godkänd"
 
 msgid "Rejected"
-msgstr "avvisade"
+msgstr "Avslagen"
 
 msgid "Cancelled"
-msgstr "Avbokad"
+msgstr "Avbruten"
 
 msgid "Continue"
-msgstr "Fortsätta"
+msgstr "Fortsätt"
 
 msgid "Cancellation Requested"
-msgstr "Avbeställningsansökan"
+msgstr "Avbokning begärd"
 
 msgid "Completed"
-msgstr "Avslutad"
+msgstr "Slutförd"
 
 msgid "Discussions"
-msgstr "diskussioner"
+msgstr "Diskussioner"
 
 msgid "Load More"
-msgstr "Ladda mer"
+msgstr "Visa fler"
 
 msgid "Show More"
 msgstr "Visa mer"
@@ -1884,7 +1885,7 @@ msgid "Publish"
 msgstr "Publicera"
 
 msgid "Announcements"
-msgstr "Meddelanden"
+msgstr "Tillkännagivanden"
 
 msgid "Send"
 msgstr "Skicka"
@@ -1893,76 +1894,76 @@ msgid "Display"
 msgstr "Visa"
 
 msgid "Public"
-msgstr "offentlig"
+msgstr "Offentlig"
 
 msgid "View Announcements"
-msgstr "Visa meddelanden"
+msgstr "Visa tillkännagivanden"
 
 msgid "Conversations"
-msgstr "samtal"
+msgstr "Konversationer"
 
 msgid "Start Now"
-msgstr "Börja nu"
+msgstr "Starta nu"
 
 msgid "Company Assets"
-msgstr "Bolagets tillgångar"
+msgstr "Företagets tillgångar"
 
 msgid "Asset Types"
-msgstr "Tillgångstyp"
+msgstr "Tillgångstyper"
 
 msgid "Asset Name"
-msgstr "Asset Name"
+msgstr "Tillgångsnamn"
 
 msgid "Performance"
-msgstr "Prestanda"
+msgstr "Prestation"
 
 msgid "Performance Review"
 msgstr "Utvecklingssamtal"
 
 msgid "Performance Reviews"
-msgstr "Prestanda recensioner"
+msgstr "Utvecklingssamtal"
 
 msgid "Review"
-msgstr "Recension"
+msgstr "Utvärdering"
 
 msgid "Reviews"
-msgstr "recensioner"
+msgstr "Utvärderingar"
 
 msgid "Review Feedback"
-msgstr "Granska feedback"
+msgstr "Utvärderingsfeedback"
 
 msgid "Review Template"
-msgstr "Granska mallen"
+msgstr "Utvärderingsmall"
 
 msgid "Template"
 msgstr "Mall"
 
 msgid "Review Date"
-msgstr "Gransknings datum"
+msgstr "Utvärderingsdatum"
 
 msgid "Self Assessment Due On"
-msgstr "Självbedömning på grund av"
+msgstr "Självutvärdering senast"
 
 msgid "Review Period Start"
-msgstr "Granskningsperiod Start"
+msgstr "Start för utvärderingsperiod"
 
 msgid "Review Period End"
-msgstr "Granskningsperiodens slut"
+msgstr "Slut för utvärderingsperiod"
 
 msgid "Attendees"
 msgstr "Deltagare"
 
 msgid "Performance Reviews Coordinated by Me"
-msgstr "Prestationsbedömningar Koordinerad av Mig"
+msgstr "Utvecklingssamtal jag samordnar"
 
 msgid "Provide Feedback"
-msgstr "Ge feedback"
+msgstr "Ge återkoppling"
 
 msgid "Review Status"
-msgstr "Granska status"
+msgstr "Utvärderingsstatus"
 
 msgid "Payroll Employees"
-msgstr "Löneanställda"
+msgstr "Anställda i lönehantering"
 
 msgid "Payroll Groups"
 msgstr "Lönegrupper"
@@ -1971,25 +1972,25 @@ msgid "Saved Calculations"
 msgstr "Sparade beräkningar"
 
 msgid "Total Leave Days"
-msgstr "Totalt ledighet dagar"
+msgstr "Totalt antal ledighetsdagar"
 
 msgid "Actions"
-msgstr "Insatser"
+msgstr "Åtgärder"
 
 msgid "Edit"
 msgstr "Redigera"
 
 msgid "View"
-msgstr "Se"
+msgstr "Visa"
 
 msgid "Delete"
-msgstr "Radera"
+msgstr "Ta bort"
 
 msgid "Copy"
 msgstr "Kopiera"
 
 msgid "Employee Check-Ins"
-msgstr "Kontroller av anställda"
+msgstr "Anställdas instämplingar"
 
 msgid "Employee Distribution"
 msgstr "Fördelning av anställda"
@@ -1998,22 +1999,22 @@ msgid "Total"
 msgstr "Totalt"
 
 msgid "is required"
-msgstr "krävs."
+msgstr "krävs"
 
 msgid "Use Employee Leave Period"
-msgstr "Använd arbetstagarens ledighetsperiod"
+msgstr "Använd anställds ledighetsperiod"
 
 msgid "Required Experience (Days)"
-msgstr "Erfarenhet som krävs (dagar)"
+msgstr "Erfarenhetskrav (dagar)"
 
 msgid "LeaveGroup"
-msgstr "Lämna grupper"
+msgstr "Ledighetsgrupp"
 
 msgid "Expenses Category"
-msgstr "Kostnadskategori"
+msgstr "Utläggskategori"
 
 msgid "Employee Expense"
-msgstr "Kostnader för anställda"
+msgstr "Utlägg för anställd"
 
 msgid "Overtime"
 msgstr "Övertid"
@@ -2022,31 +2023,31 @@ msgid "Employee Fields"
 msgstr "Fält för anställda"
 
 msgid "Asset Type"
-msgstr "Typ av tillgång"
+msgstr "Tillgångstyp"
 
 msgid "Asset"
-msgstr "Tillgångar"
+msgstr "Tillgång"
 
 msgid "Custom Field"
 msgstr "Anpassat fält"
 
 msgid "Object Type"
-msgstr "Typ av objekt"
+msgstr "Objekttyp"
 
 msgid "Personal"
-msgstr "Personligt"
+msgstr "Personuppgifter"
 
 msgid "Identification"
-msgstr "Identifiering"
+msgstr "Identifikation"
 
 msgid "Work"
 msgstr "Arbete"
 
 msgid "Contact"
-msgstr "Kontakta"
+msgstr "Kontakt"
 
 msgid "Report"
-msgstr "Rapportera"
+msgstr "Rapportering"
 
 msgid "Login As"
 msgstr "Logga in som"
@@ -2055,16 +2056,16 @@ msgid "Deactivate"
 msgstr "Inaktivera"
 
 msgid "Employee Education"
-msgstr "Utbildning för anställda"
+msgstr "Anställds utbildning"
 
 msgid "Employee Certification"
-msgstr "Certifiering av anställda"
+msgstr "Anställds certifiering"
 
 msgid "Listening"
-msgstr "Lyssna"
+msgstr "Hörförståelse"
 
 msgid "Employee Dependent"
-msgstr "Anställd beroende"
+msgstr "Anställds anhörig"
 
 msgid "Contacts"
 msgstr "Kontakter"
@@ -2073,7 +2074,7 @@ msgid "Next"
 msgstr "Nästa"
 
 msgid "Emergency Contact"
-msgstr "Kontaktperson för nödsituationer"
+msgstr "Nödkontakt"
 
 msgid "Deactivated"
 msgstr "Inaktiverad"
@@ -2091,10 +2092,10 @@ msgid "Yes"
 msgstr "Ja"
 
 msgid "No"
-msgstr "Ingen"
+msgstr "Nej"
 
 msgid "Share with Employee"
-msgstr "Dela med den anställde"
+msgstr "Dela med anställd"
 
 msgid "Visible To"
 msgstr "Synlig för"
@@ -2103,7 +2104,7 @@ msgid "ID Copy"
 msgstr "ID-kopia"
 
 msgid "Degree Certificate"
-msgstr "Examen Certifikat"
+msgstr "Examensbevis"
 
 msgid "Driving License"
 msgstr "Körkort"
@@ -2112,7 +2113,7 @@ msgid "Owner"
 msgstr "Ägare"
 
 msgid "Manager"
-msgstr "Förvaltare"
+msgstr "Chef"
 
 msgid "HR Forms"
 msgstr "HR-formulär"
@@ -2124,34 +2125,34 @@ msgid "Form"
 msgstr "Formulär"
 
 msgid "Submitted"
-msgstr "Inlämnat"
+msgstr "Inskickad"
 
 msgid "Review Period Start Date"
-msgstr "Översynsperiodens startdatum"
+msgstr "Startdatum för utvärderingsperiod"
 
 msgid "Review Period End Date"
-msgstr "Slutdatum för granskningsperioden"
+msgstr "Slutdatum för utvärderingsperiod"
 
 msgid "Self Assessment Due Date"
-msgstr "Förfallodag för självutvärdering"
+msgstr "Sista datum för självutvärdering"
 
 msgid "Due On"
-msgstr "Förfallodag den"
+msgstr "Förfaller den"
 
 msgid "Company Teams"
-msgstr "Företagets team"
+msgstr "Företagsteam"
 
 msgid "Lead"
-msgstr "Ledning"
+msgstr "Teamledare"
 
 msgid "Teams"
-msgstr "Grupper"
+msgstr "Team"
 
 msgid "Team Name"
-msgstr "Lagets namn"
+msgstr "Teamnamn"
 
 msgid "Team Members"
-msgstr "Medlemmar i teamet"
+msgstr "Teammedlemmar"
 
 msgid "Member "
 msgstr "Medlem"
@@ -2160,7 +2161,7 @@ msgid "Role"
 msgstr "Roll"
 
 msgid "Users Roles"
-msgstr "Användare Roller"
+msgstr "Användarroller"
 
 msgid "User Role"
 msgstr "Användarroll"
@@ -2175,22 +2176,22 @@ msgid "Last Export Result"
 msgstr "Senaste exportresultat"
 
 msgid "Employee Data Import"
-msgstr "Import av uppgifter om anställda"
+msgstr "Import av anställningsdata"
 
 msgid "Attendance Data Import"
 msgstr "Import av närvarodata"
 
 msgid "Payroll Data Import"
-msgstr "Import av löneuppgifter"
+msgstr "Import av lönedata"
 
 msgid "Supervisor and Approver Import"
-msgstr "Import av handledare och godkännare"
+msgstr "Import av chefer och godkännare"
 
 msgid "You can drag the chart both sides to view other dates on timeline"
-msgstr "Du kan dra diagrammet på båda sidor för att visa andra datum på tidslinjen."
+msgstr "Du kan dra diagrammet åt båda hållen för att visa andra datum på tidslinjen"
 
 msgid "Payroll Group"
-msgstr "Gruppen för löneadministration"
+msgstr "Lönegrupp"
 
 msgid "Common"
 msgstr "Gemensam"
@@ -2205,46 +2206,46 @@ msgid "Simple"
 msgstr "Enkel"
 
 msgid "Company Name"
-msgstr "Företagets namn"
+msgstr "Företagsnamn"
 
 msgid "Hiring Manager"
-msgstr "Chef för rekrytering"
+msgstr "Rekryterande chef"
 
 msgid "Job Description"
-msgstr "Arbetsbeskrivning"
+msgstr "Tjänstebeskrivning"
 
 msgid "Employement Type"
-msgstr "Typ av anställning"
+msgstr "Anställningsform"
 
 msgid "Postal Code"
 msgstr "Postnummer"
 
 msgid "Show Hiring Manager Name"
-msgstr "Visa den anställande chefens namn"
+msgstr "Visa rekryterande chefs namn"
 
 msgid "Previous"
-msgstr "Tidigare"
+msgstr "Föregående"
 
 msgid "Position Applied"
-msgstr "Position Tillämpad"
+msgstr "Sökt tjänst"
 
 msgid "Hiring Stage"
-msgstr "Anställningsfas"
+msgstr "Rekryteringssteg"
 
 msgid "Total Years of Experience"
-msgstr "Totalt antal år av erfarenhet"
+msgstr "Total arbetslivserfarenhet (år)"
 
 msgid "Expected Salary"
-msgstr "Förväntad lön"
+msgstr "Löneanspråk"
 
 msgid "Attach File "
-msgstr "Bifoga fil "
+msgstr "Bifoga fil"
 
 msgid "Update Password"
-msgstr "Uppdatera lösenordet"
+msgstr "Uppdatera lösenord"
 
 msgid "Employee Profile"
-msgstr "Anställdas profil"
+msgstr "Personalprofil"
 
 msgid "Contact details"
 msgstr "Kontaktuppgifter"
@@ -2256,28 +2257,28 @@ msgid "ID Number"
 msgstr "ID-nummer"
 
 msgid "Leave Days from Current Leave Period"
-msgstr "Ledighetsdagar från pågående ledighetsperiod"
+msgstr "Ledighetsdagar från aktuell ledighetsperiod"
 
 msgid "Paid Time Off Adjustments"
 msgstr "Justeringar av betald ledighet"
 
 msgid "Leave Days Carried Forward Previous Period"
-msgstr "Ledighetsdagar som överförts till föregående period"
+msgstr "Ledighetsdagar överförda från föregående period"
 
 msgid "Leave Days Available to Use"
-msgstr "Ledighetsdagar som kan användas"
+msgstr "Tillgängliga ledighetsdagar att använda"
 
 msgid "Approved Leave Days"
-msgstr "Godkända semesterdagar"
+msgstr "Godkända ledighetsdagar"
 
 msgid "Pending Leave Days"
-msgstr "Väntade ledighetsdagar"
+msgstr "Väntande ledighetsdagar"
 
 msgid "Rejected Leave Days"
-msgstr "Avvisade ledighetsdagar"
+msgstr "Avslagna ledighetsdagar"
 
 msgid "Calculated by Leave Type"
-msgstr "Beräknat per typ av ledighet"
+msgstr "Beräknat per ledighetstyp"
 
 msgid "Show Calculation"
 msgstr "Visa beräkning"
@@ -2292,226 +2293,226 @@ msgid "My Forms"
 msgstr "Mina formulär"
 
 msgid "Training Sessions of Coordinated by Me"
-msgstr "Utbildningssessioner av Coordinated by Me"
+msgstr "Utbildningstillfällen jag samordnar"
 
 msgid "Self Assessments"
-msgstr "Självbedömningar"
+msgstr "Självutvärderingar"
 
 msgid "Connection"
 msgstr "Anslutning"
 
 msgid "Data directory is accessible from outside."
-msgstr "Datakatalogen är tillgänglig från utsidan."
+msgstr "Datakatalogen är åtkomlig utifrån."
 
 msgid "Learn how to fix"
-msgstr "Lär dig hur du åtgärdar"
+msgstr "Läs hur du åtgärdar detta"
 
 msgid "Copy System Report"
 msgstr "Kopiera systemrapport"
 
 msgid "System Issues"
-msgstr "Systemfrågor"
+msgstr "Systemproblem"
 
 msgid "System Report"
 msgstr "Systemrapport"
 
 msgid "Here you can define the structure of the company by adding branches, departments, company units,etc. Each employee needs to be connected to a company structure."
-msgstr "Här kan du definiera företagets struktur genom att lägga till filialer, avdelningar, företagsenheter, etc. Varje anställd behöver vara kopplad till en företagsstruktur."
+msgstr "Här kan du definiera företagets organisationsstruktur genom att lägga till kontor, avdelningar, enheter m.m. Varje anställd måste kopplas till en enhet i organisationsstrukturen."
 
 msgid "Company graph provides a graphical overview of the company structure."
-msgstr "Företagsdiagram ger en grafisk översikt över företagsstrukturen."
+msgstr "Organisationsschemat ger en grafisk översikt över organisationsstrukturen."
 
 msgid "Here you can manage the job titles in your organization. Each employee needs to be assigned a job title."
-msgstr "Här kan du hantera jobbtitlarna i din organisation. Varje anställd måste tilldelas en befattning."
+msgstr "Här kan du hantera befattningarna i din organisation. Varje anställd måste tilldelas en befattning."
 
 msgid "Here you can define the different pay grades in your organization. "
-msgstr "Här kan du definiera de olika lönegraderna i din organisation."
+msgstr "Här kan du definiera olika lönegrader i din organisation."
 
 msgid "Here you can define the different type of employment states in your organization. Each employee should be assigned an employment state."
-msgstr "Här kan du definiera olika typer av anställningstillstånd i din organisation. Varje anställd bör tilldelas en anställningsstat."
+msgstr "Här kan du definiera olika typer av anställningsstatus i din organisation. Varje anställd bör tilldelas en anställningsstatus."
 
 msgid "Here you can define the different types of skills an employee might have."
-msgstr "Här kan du definiera de olika typer av kompetens en anställd kan ha."
+msgstr "Här kan du definiera vilka typer av färdigheter anställda kan ha."
 
 msgid "Here you can define the different levels of education an employee might have."
-msgstr "Här kan du definiera de olika utbildningsnivåerna som en anställd kan ha."
+msgstr "Här kan du definiera vilka utbildningsnivåer anställda kan ha."
 
 msgid "Here you can define the different types of certifications an employee might have completed."
-msgstr "Här kan du definiera de olika typerna av certifieringar som en anställd kan ha slutfört."
+msgstr "Här kan du definiera vilka typer av certifieringar anställda kan ha slutfört."
 
 msgid "Languages consists of most of the languages used globally."
-msgstr "Språk består av de flesta av de språk som används globalt."
+msgstr "Språklistan innehåller de flesta språk som används globalt."
 
 msgid "Here you can add details about a project such as project name, client, details and the status."
-msgstr "Här kan du lägga till detaljer om ett projekt som projektnamn, klient, detaljer och status."
+msgstr "Här kan du lägga till uppgifter om ett projekt, såsom projektnamn, kund, detaljer och status."
 
 msgid "Here you can assign projects to employees."
 msgstr "Här kan du tilldela projekt till anställda."
 
 msgid "Here you can add and manage clients your organization is working with. You can choose the correct client when adding a project in IceHrm."
-msgstr "Här kan du lägga till och hantera kunder som din organisation arbetar med. Du kan välja rätt klient när du lägger till ett projekt i ICEHRM."
+msgstr "Här kan du lägga till och hantera kunder som din organisation samarbetar med. Du kan välja rätt kund när du lägger till ett projekt i IceHrm."
 
 msgid "Here you can define custom fields for assets, company struture, employee, travel request or expense forms."
-msgstr "Här kan du definiera anpassade fält för tillgångar, företagsstruktur, anställd, reseförfrågan eller kostnadsformulär."
+msgstr "Här kan du definiera anpassade fält för tillgångar, organisationsstruktur, anställda samt formulär för tjänsteresor och utlägg."
 
 msgid "Here you can view records of all the activities performed by different users in the system."
-msgstr "Här kan du se register över alla aktiviteter som utförs av olika användare i systemet."
+msgstr "Här kan du se loggposter för alla aktiviteter som olika användare utfört i systemet."
 
 msgid "Here you can to add new employees, view employee details and filter employees."
-msgstr "Här kan du för att lägga till nya anställda, visa anställdas detaljer och filtrera anställda."
+msgstr "Här kan du lägga till nya anställda, visa uppgifter om anställda och filtrera anställda."
 
 msgid "Here you can record the work history of your employees."
-msgstr "Här kan du spela in dina anställdas arbetshistoria."
+msgstr "Här kan du registrera anställningshistorik för dina anställda."
 
 msgid "Here you can add the skills each employee in your organization has."
 msgstr "Här kan du lägga till de färdigheter som varje anställd i din organisation har."
 
 msgid "Here you can record the level of education each employee in your organization has."
-msgstr "Här kan du registrera den utbildningsnivå som varje anställd i din organisation har."
+msgstr "Här kan du registrera vilken utbildningsnivå varje anställd i din organisation har."
 
 msgid "Here you can define the certifications each of your employee has completed so far."
-msgstr "Här kan du definiera certifieringarna som var och en av din anställd har slutfört hittills."
+msgstr "Här kan du registrera de certifieringar som varje anställd har slutfört hittills."
 
 msgid "Here you can keep track of all the languages each employee knows."
-msgstr "Här kan du hålla reda på alla språk som varje anställd vet."
+msgstr "Här kan du hålla koll på vilka språk varje anställd behärskar."
 
 msgid "Here you can add all the dependents of each employee."
-msgstr "Här kan du lägga till alla anhöriga från varje anställd."
+msgstr "Här kan du lägga till alla anhöriga för varje anställd."
 
 msgid "Here you can record emergency contacts of employees."
-msgstr "Här kan du spela in nödkontakter hos anställda."
+msgstr "Här kan du registrera nödkontakter för anställda."
 
 msgid "Here you can view all the deativated employees. You can still recover data of a deactivated employee by clicking on Activate."
-msgstr "Här kan du se alla de inställda anställda. Du kan fortfarande återställa data om en inaktiverad anställd genom att klicka på Aktivera."
+msgstr "Här kan du se alla inaktiverade anställda. Du kan fortfarande återställa uppgifter om en inaktiverad anställd genom att klicka på Aktivera."
 
 msgid "Here you can view the deleted employees. Click on Download to download employee data as a JSON."
-msgstr "Här kan du se de borttagna anställda. Klicka på Ladda ner för att ladda ner anställdas data som JSON."
+msgstr "Här kan du se borttagna anställda. Klicka på Ladda ner för att hämta anställningsdata i JSON-format."
 
 msgid "Here you can views how employee data changed overtime."
-msgstr "Här kan du se hur anställdas data ändrades övertid."
+msgstr "Här kan du se hur uppgifter om anställda har ändrats över tid."
 
 msgid "Here you can define any teams in your organization."
-msgstr "Här kan du definiera alla team i din organisation."
+msgstr "Här kan du definiera team i din organisation."
 
 msgid "Here you can add employees to the correct team."
 msgstr "Här kan du lägga till anställda i rätt team."
 
 msgid "Here you can add company documents to share announcements, policies, procedures, etc. with employees. These documents can be shared with specific employees or departments."
-msgstr "Här kan du lägga till företagsdokument för att dela tillkännagivanden, policyer, rutiner etc. med anställda. Dessa dokument kan delas med specifika anställda eller avdelningar."
+msgstr "Här kan du lägga till företagsdokument för att dela tillkännagivanden, policyer, rutiner m.m. med anställda. Dokumenten kan delas med specifika anställda eller avdelningar."
 
 msgid "Here you can define the document types employees can add to the system."
-msgstr "Här kan du definiera de dokumenttyper som anställda kan lägga till i systemet."
+msgstr "Här kan du definiera vilka dokumenttyper anställda kan lägga till i systemet."
 
 msgid "Here you can add personal employee documents. The visibility of the employee document can be defined when adding the document."
-msgstr "Här kan du lägga till personliga anställdas dokument. Synligheten för medarbetarnas dokument kan definieras när du lägger till dokumentet."
+msgstr "Här kan du lägga till personliga dokument för anställda. Synligheten för dokumentet kan anges när det läggs till."
 
 msgid "Here all the payslips generated through the payroll module. Click on Add New to manually add a payslip."
-msgstr "Här är alla lönesätt som genereras via lönemodulen. Klicka på Lägg till nytt för att manuellt lägga till ett lönesätt."
+msgstr "Här visas alla lönespecifikationer som genererats via lönemodulen. Klicka på Lägg till ny för att lägga till en lönespecifikation manuellt."
 
 msgid "Here you can attendance records of employees and to view, edit, filter employee attendance records."
-msgstr "Här kan du delta i anställda och för att se, redigera, filtrera anställdas närvaroregister."
+msgstr "Här kan du registrera anställdas närvaro samt visa, redigera och filtrera närvaroregistreringar."
 
 msgid "Here you can view whether employees are Clocked In, Clocked Out or Not Clocked In."
-msgstr "Här kan du se om anställda är klockade in, klockas ut eller inte klockas in."
+msgstr "Här kan du se om anställda är instämplade, utstämplade eller ej instämplade."
 
 msgid "Here you can assign performance reviews to employees and manage, view, and edit performance reviews."
-msgstr "Här kan du tilldela prestationsrecensioner till anställda och hantera, visa och redigera prestationsgranskningar."
+msgstr "Här kan du tilldela utvecklingssamtal till anställda samt hantera, visa och redigera dem."
 
 msgid "Here you can request review feedback from a supervisor/peer."
-msgstr "Här kan du begära granskningsåterkoppling från en handledare/peer."
+msgstr "Här kan du begära återkoppling inför utvärdering från en chef eller kollega."
 
 msgid "Here you can create custom review templates for the performance review process."
-msgstr "Här kan du skapa anpassade granskningsmallar för Performance Review -processen."
+msgstr "Här kan du skapa anpassade utvärderingsmallar för utvecklingssamtal."
 
 msgid "Here you can monitor the progress of all employee goals."
-msgstr "Här kan du övervaka framstegen för alla anställdas mål."
+msgstr "Här kan du följa hur alla anställda ligger till med sina mål."
 
 msgid "Here you can define leave types available in your organization."
-msgstr "Här kan du definiera ledighetstyper tillgängliga i din organisation."
+msgstr "Här kan du definiera vilka ledighetstyper som finns i din organisation."
 
 msgid "Here you can define leave periods by providing a name for the period and by selecting the correct start and end dates."
-msgstr "Här kan du definiera ledighetsperioder genom att tillhandahålla ett namn för perioden och genom att välja rätt start- och slutdatum."
+msgstr "Här kan du definiera ledighetsperioder genom att ange ett namn för perioden och välja rätt start- och slutdatum."
 
 msgid "Here you can define the working and non-working days according to your organization or by country."
-msgstr "Här kan du definiera de arbetande och icke-arbetande dagarna enligt din organisation eller per land."
+msgstr "Här kan du definiera arbetsdagar och arbetsfria dagar utifrån din organisation eller per land."
 
 msgid "Here you need to add all the holidays relevant to a leave period."
-msgstr "Här måste du lägga till alla helgdagar som är relevanta för en ledighetsperiod."
+msgstr "Här lägger du till alla helgdagar som gäller för en ledighetsperiod."
 
 msgid "Here you can override the behavior of a leave type for job titles, employment statuses, or even individual employees by adding a leave rule."
-msgstr "Här kan du åsidosätta beteendet hos en ledighetstyp för jobbtitlar, anställningsstatus eller till och med enskilda anställda genom att lägga till en ledighet."
+msgstr "Här kan du åsidosätta reglerna för en ledighetstyp för vissa befattningar, anställningsstatusar eller enskilda anställda genom att lägga till en ledighetsregel."
 
 msgid "Here you can keep track of employee PTO. This can be used to compensate an employee and adjust leave balance from previous years."
-msgstr "Här kan du hålla reda på anställdas PTO. Detta kan användas för att kompensera en anställd och anpassa lämnade balans från tidigare år."
+msgstr "Här kan du hålla koll på anställdas betalda ledighet. Det kan användas för att kompensera en anställd och justera ledighetssaldot från tidigare år."
 
 msgid "Here you can create a leave group so you can group employees and create leave types or leave rules affecting the employees in the group."
-msgstr "Här kan du skapa en ledighetsgrupp så att du kan gruppera anställda och skapa ledighetstyper eller lämna regler som påverkar de anställda i gruppen."
+msgstr "Här kan du skapa en ledighetsgrupp för att gruppera anställda och skapa ledighetstyper eller ledighetsregler som gäller för gruppen."
 
 msgid "Here you can add employees to the correct leave group."
 msgstr "Här kan du lägga till anställda i rätt ledighetsgrupp."
 
 msgid "Here you can view all employee leaves and approve leave requests."
-msgstr "Här kan du se alla anställdas blad och godkänna förfrågningar om ledighet."
+msgstr "Här kan du se alla anställdas ledigheter och godkänna ledighetsansökningar."
 
 msgid "Here you can define the types of assets in your organization so you can easily categorize the assets."
-msgstr "Här kan du definiera de typer av tillgångar i din organisation så att du enkelt kan kategorisera tillgångarna."
+msgstr "Här kan du definiera vilka typer av tillgångar som finns i din organisation så att du enkelt kan kategorisera dem."
 
 msgid "Here you can add and manage company assets each employee or department has."
-msgstr "Här kan du lägga till och hantera företagstillgångar som varje anställd eller avdelning har."
+msgstr "Här kan du lägga till och hantera företagstillgångar som tilldelats en anställd eller avdelning."
 
 msgid "Here you can define the different types of expenses in an organization."
-msgstr "Här kan du definiera de olika typerna av utgifter i en organisation."
+msgstr "Här kan du definiera olika utläggskategorier i organisationen."
 
 msgid "Here you can add the different types of payment methods used for expenses in an organization."
-msgstr "Här kan du lägga till de olika typerna av betalningsmetoder som används för utgifter i en organisation."
+msgstr "Här kan du lägga till olika betalningsmetoder som används för utlägg i organisationen."
 
 msgid "Here you can add employee expenses, edit and approve expense requests."
-msgstr "Här kan du lägga till anställdas utgifter, redigera och godkänna kostnadsförfrågningar."
+msgstr "Här kan du lägga till anställdas utlägg samt redigera och godkänna utläggsansökningar."
 
 msgid "Here you can create custom forms to collect data from employees."
-msgstr "Här kan du skapa anpassade formulär för att samla in data från anställda."
+msgstr "Här kan du skapa anpassade formulär för att samla in uppgifter från anställda."
 
 msgid "Here you can assign forms to employees, fill and download forms."
-msgstr "Här kan du tilldela formulär till anställda, fylla och ladda ner formulär."
+msgstr "Här kan du tilldela formulär till anställda samt fylla i och ladda ner formulär."
 
 msgid "Here you can add courses."
 msgstr "Här kan du lägga till kurser."
 
 msgid "Here you can add different training sessions to a particular course. You can let employees sign up for training sessions or assign training sessions by changing the attendance type."
-msgstr "Här kan du lägga till olika träningspass till en viss kurs. Du kan låta anställda registrera sig för träningssessioner eller tilldela träningssessioner genom att ändra närvarotypen."
+msgstr "Här kan du lägga till olika utbildningstillfällen för en viss kurs. Du kan låta anställda anmäla sig själva eller tilldela utbildningstillfällen genom att ändra deltagandetypen."
 
 msgid "Here you can assign training sessions to employees."
-msgstr "Här kan du tilldela utbildningssessioner till anställda."
+msgstr "Här kan du tilldela utbildningstillfällen till anställda."
 
 msgid "Here you can add employee travel requests and view and edit travel requests."
-msgstr "Här kan du lägga till anställdas reseförfrågningar och visa och redigera reseförfrågningar."
+msgstr "Här kan du lägga till anställdas reseansökningar samt visa och redigera reseansökningar."
 
 msgid "Here you can define the different types of overtime available in your organization."
-msgstr "Här kan du definiera de olika typerna av övertid som finns i din organisation."
+msgstr "Här kan du definiera vilka typer av övertid som finns i din organisation."
 
 msgid "Here you can add and manage employee overtime requests."
-msgstr "Här kan du lägga till och hantera anställdas övertidsförfrågningar."
+msgstr "Här kan du lägga till och hantera anställdas övertidsansökningar."
 
 msgid "Here you can define different types of loans employees are eligible for."
-msgstr "Här kan du definiera olika typer av lån som anställda är berättigade till."
+msgstr "Här kan du definiera olika lånetyper som anställda kan ansöka om."
 
 msgid "Here you can add employee loans."
-msgstr "Här kan du lägga till anställdslån."
+msgstr "Här kan du lägga till lån för anställda."
 
 msgid "Here you can generate different admin reports."
-msgstr "Här kan du generera olika administratörsrapporter."
+msgstr "Här kan du skapa olika administratörsrapporter."
 
 msgid "Here you can export payroll meta data."
-msgstr "Här kan du exportera metadata för lön."
+msgstr "Här kan du exportera lönemetadata."
 
 msgid "Here you can view all the admin reports generated."
-msgstr "Här kan du se alla administratörsrapporter som genereras."
+msgstr "Här kan du se alla skapade administratörsrapporter."
 
 msgid "Here you can create user accounts for employees for them to login to their IceHrm accounts."
-msgstr "Här kan du skapa användarkonton för anställda för att de ska logga in på sina ICEHRM -konton."
+msgstr "Här kan du skapa användarkonton åt anställda så att de kan logga in på sina konton i IceHrm."
 
 msgid "Here you can create user roles to give or deny access to certain modules."
-msgstr "Här kan du skapa användarroller för att ge eller förneka åtkomst till vissa moduler."
+msgstr "Här kan du skapa användarroller för att ge eller neka åtkomst till vissa moduler."
 
 msgid "Here you can Enable or Disable modules."
 msgstr "Här kan du aktivera eller inaktivera moduler."
@@ -2520,196 +2521,196 @@ msgid "Here you can manage what permissions each user level has."
 msgstr "Här kan du hantera vilka behörigheter varje användarnivå har."
 
 msgid "Here you can view details about your current IceHrm plan."
-msgstr "Här kan du se detaljer om din nuvarande ICEHRM -plan."
+msgstr "Här kan du se uppgifter om ditt nuvarande abonnemang i IceHrm."
 
 msgid "Here you can view all your pending transactions."
 msgstr "Här kan du se alla dina väntande transaktioner."
 
 msgid "Here you can view details about prepaid credit and other IceHrm transactions."
-msgstr "Här kan du se detaljer om förbetald kredit och andra ICEHRM -transaktioner."
+msgstr "Här kan du se uppgifter om förbetalt saldo och andra transaktioner i IceHrm."
 
 msgid "Here you can manage the countries you will be able to select within the system."
-msgstr "Här kan du hantera de länder du kan välja inom systemet."
+msgstr "Här kan du hantera vilka länder som ska kunna väljas i systemet."
 
 msgid "Here you can manage all the provinces you will be able to select within the system."
-msgstr "Här kan du hantera alla provinser du kan välja inom systemet."
+msgstr "Här kan du hantera vilka län och provinser som ska kunna väljas i systemet."
 
 msgid "Here you can manage all the currencies you will be able to select within the system."
-msgstr "Här kan du hantera alla valutor du kan välja inom systemet."
+msgstr "Här kan du hantera vilka valutor som ska kunna väljas i systemet."
 
 msgid "Here you can manage all the nationalities you will be able to select within the system."
-msgstr "Här kan du hantera alla nationaliteter du kommer att kunna välja inom systemet."
+msgstr "Här kan du hantera vilka nationaliteter som ska kunna väljas i systemet."
 
 msgid "Here you can manage all the ethnicities you will be able to select within the system."
-msgstr "Här kan du hantera alla etniciteter du kommer att kunna välja inom systemet."
+msgstr "Här kan du hantera vilka etniciteter som ska kunna väljas i systemet."
 
 msgid "Here you can manage all the immigration status options you will be able to select within the system."
-msgstr "Här kan du hantera alla alternativ för invandringsstatus som du kan välja inom systemet."
+msgstr "Här kan du hantera vilka alternativ för uppehållsstatus som ska kunna väljas i systemet."
 
 msgid "Here you can add data importers that can be used to import data to the system."
-msgstr "Här kan du lägga till datamotor som kan användas för att importera data till systemet."
+msgstr "Här kan du lägga till dataimportörer som kan användas för att importera data till systemet."
 
 msgid "Here you can import data using the data importers defined in the system."
-msgstr "Här kan du importera data med hjälp av de dataimportörer som definieras i systemet."
+msgstr "Här kan du importera data med hjälp av de dataimportörer som definierats i systemet."
 
 msgid "Here you can make changes to the fields available in the employee form."
-msgstr "Här kan du göra ändringar i fälten tillgängliga i anställdas formulär."
+msgstr "Här kan du anpassa de fält som finns i formuläret för anställda."
 
 msgid "Here you can check attendance time recorded every day for all the employees or a specific employee."
-msgstr "Här kan du kontrollera närvaron som registreras varje dag för alla anställda eller en specifik anställd."
+msgstr "Här kan du kontrollera den dagliga närvarotiden som registrerats för alla anställda eller en enskild anställd."
 
 msgid "Here you can check how much of a percentage of attendance time goes into timesheets for each employee."
-msgstr "Här kan du kontrollera hur mycket av en procentandel av närvarotiden som går in i tidtabeller för varje anställd."
+msgstr "Här kan du kontrollera hur stor andel av närvarotiden som redovisas i tidrapporter för varje anställd."
 
 msgid "Here you can view approved employee leaves of employees with the leave dates."
-msgstr "Här kan du se godkända anställda blad av anställda med ledighetsdatum."
+msgstr "Här kan du se anställdas godkända ledigheter tillsammans med ledighetsdatum."
 
 msgid "Here you can define different type of salary components in your organization."
 msgstr "Här kan du definiera olika typer av lönekomponenter i din organisation."
 
 msgid "Here you can define all the salary components related to the defined salary component types."
-msgstr "Här kan du definiera alla lönekomponenter relaterade till de definierade lönekomponenttyperna."
+msgstr "Här kan du definiera alla lönekomponenter som hör till de angivna lönekomponenttyperna."
 
 msgid "Here you can add all salary components related to each of your employees."
-msgstr "Här kan du lägga till alla lönekomponenter relaterade till var och en av dina anställda."
+msgstr "Här kan du lägga till alla lönekomponenter som gäller för varje anställd."
 
 msgid "Here you can add all the employees to the correct payroll group. Each employee should belong to a payroll group."
 msgstr "Här kan du lägga till alla anställda i rätt lönegrupp. Varje anställd bör tillhöra en lönegrupp."
 
 msgid "Here you can create payroll reports for a specific time period."
-msgstr "Här kan du skapa lönerapporter under en viss tidsperiod."
+msgstr "Här kan du skapa lönerapporter för en viss tidsperiod."
 
 msgid "Here you can define the payroll columns that will be used to generate payroll reports."
-msgstr "Här kan du definiera lönekolumnerna som kommer att användas för att generera lönerapporter."
+msgstr "Här kan du definiera de lönekolumner som ska användas för att skapa lönerapporter."
 
 msgid "Here you can define different payroll groups if you have different payroll calculations for different employees."
-msgstr "Här kan du definiera olika lönegrupper om du har olika lönberäkningar för olika anställda."
+msgstr "Här kan du definiera olika lönegrupper om du har olika löneberäkningar för olika anställda."
 
 msgid "Here you can define different calculation such as tax that can be used in payroll columns."
-msgstr "Här kan du definiera olika beräkningar såsom skatt som kan användas i lönekolumner."
+msgstr "Här kan du definiera olika beräkningar, såsom skatt, som kan användas i lönekolumner."
 
 msgid "Here you can create custom payslip templates."
-msgstr "Här kan du skapa anpassade betalningsmallar."
+msgstr "Här kan du skapa anpassade mallar för lönespecifikationer."
 
 msgid "Here you can add employment types that will be used when creating job posts."
-msgstr "Här kan du lägga till sysselsättningstyper som kommer att användas när du skapar jobbposter."
+msgstr "Här kan du lägga till anställningsformer som används när du skapar platsannonser."
 
 msgid "Here you can add different experience levels that will be used when creating job posts."
-msgstr "Här kan du lägga till olika erfarenhetsnivåer som kommer att användas när du skapar jobbposter."
+msgstr "Här kan du lägga till olika erfarenhetsnivåer som används när du skapar platsannonser."
 
 msgid "Here you can add job functions that will be used when creating job posts."
-msgstr "Här kan du lägga till jobbfunktioner som kommer att användas när du skapar jobbposter."
+msgstr "Här kan du lägga till yrkesområden som används när du skapar platsannonser."
 
 msgid "Here you can add education levels that will be used when creating job posts."
-msgstr "Här kan du lägga till utbildningsnivåer som kommer att användas när du skapar jobbposter."
+msgstr "Här kan du lägga till utbildningsnivåer som används när du skapar platsannonser."
 
 msgid "Here you can define the benefits that will be given by your organization to candidates."
-msgstr "Här kan du definiera de fördelar som din organisation kommer att ges till kandidater."
+msgstr "Här kan du definiera de förmåner som din organisation erbjuder kandidater."
 
 msgid "Here you can create job posts and generate job links."
-msgstr "Här kan du skapa jobbposter och generera jobblänkar."
+msgstr "Här kan du skapa platsannonser och generera ansökningslänkar."
 
 msgid "Here you can view all the candidates that have applied for job positions through the job links. You can manually candidates by clicking on Add New."
-msgstr "Här kan du se alla kandidater som har ansökt om jobbpositioner genom jobblänkarna. Du kan manuellt kandidater genom att klicka på Lägg till nya."
+msgstr "Här kan du se alla kandidater som har sökt lediga tjänster via ansökningslänkarna. Du kan lägga till kandidater manuellt genom att klicka på Lägg till ny."
 
 msgid "Here you can manage of all the candidates with the hiring stage New."
-msgstr "Här kan du hantera alla kandidater med den nya anställningsstadiet."
+msgstr "Här kan du hantera alla kandidater i rekryteringssteget Ny."
 
 msgid "Here you can manage all the candidates in the Phone Screen hiring stage."
-msgstr "Här kan du hantera alla kandidater i telefonskärmens anställningsstadium."
+msgstr "Här kan du hantera alla kandidater i rekryteringssteget Telefonavstämning."
 
 msgid "Here you can manage all the candidates in the Assessment hiring stage."
-msgstr "Här kan du hantera alla kandidater i bedömningsanställningsstadiet."
+msgstr "Här kan du hantera alla kandidater i rekryteringssteget Bedömning."
 
 msgid "Here you can manage all the candidates of the candidates in the Interview hiring stage. The candidate will be moved to this stage when an interview is scheduled."
-msgstr "Här kan du hantera alla kandidater till kandidaterna i intervjuutarbetningsstadiet. Kandidaten kommer att flyttas till detta skede när en intervju är planerad."
+msgstr "Här kan du hantera alla kandidater i rekryteringssteget Intervju. Kandidaten flyttas till det här steget när en intervju har bokats."
 
 msgid "Here you can manage all the candidates in the Offer Sent hiring stage."
-msgstr "Här kan du hantera alla kandidater i erbjudandet som skickas anställningsfas."
+msgstr "Här kan du hantera alla kandidater i rekryteringssteget Erbjudande skickat."
 
 msgid "Here you can manage all the candidate in the Hired hiring stage."
-msgstr "Här kan du hantera all kandidat i den anställda anställningsstadiet."
+msgstr "Här kan du hantera alla kandidater i rekryteringssteget Anställd."
 
 msgid "Here you can manage all the rejected candidates."
-msgstr "Här kan du hantera alla avvisade kandidater."
+msgstr "Här kan du hantera alla kandidater som fått avslag."
 
 msgid "Here you can add all the skills you have."
-msgstr "Här kan du lägga till alla färdigheter du har."
+msgstr "Här kan du lägga till dina färdigheter."
 
 msgid "Here you can add details about your education levels."
-msgstr "Här kan du lägga till information om dina utbildningsnivåer."
+msgstr "Här kan du lägga till uppgifter om dina utbildningar."
 
 msgid "Here you can add all the certifications you have completed."
 msgstr "Här kan du lägga till alla certifieringar du har slutfört."
 
 msgid "Here you can add all the languages you are fluent in."
-msgstr "Här kan du lägga till alla språk du är flytande i."
+msgstr "Här kan du lägga till alla språk du behärskar."
 
 msgid "Here you can add details about your dependents."
-msgstr "Här kan du lägga till information om dina beroende."
+msgstr "Här kan du lägga till uppgifter om dina anhöriga."
 
 msgid "Here you can add details about your emergency contacts."
-msgstr "Här kan du lägga till information om dina nödkontakter."
+msgstr "Här kan du lägga till uppgifter om dina nödkontakter."
 
 msgid "Here you can add and manage your leave requests."
-msgstr "Här kan du lägga till och hantera dina förfrågningar om ledighet."
+msgstr "Här kan du lägga till och hantera dina ledighetsansökningar."
 
 msgid "Here you can view a summary of all leave balances."
-msgstr "Här kan du se en sammanfattning av alla lämnande balanser."
+msgstr "Här kan du se en sammanfattning av alla dina ledighetssaldon."
 
 msgid "Here you can view all your approved leave requests."
-msgstr "Här kan du se alla dina godkända förfrågningar om ledighet."
+msgstr "Här kan du se alla dina godkända ledighetsansökningar."
 
 msgid "Here you can view all your pending leave requests."
-msgstr "Här kan du se alla dina väntande förfrågningar om väntan."
+msgstr "Här kan du se alla dina väntande ledighetsansökningar."
 
 msgid "Here you can view and approve leave requests from your subordinates."
-msgstr "Här kan du visa och godkänna ledighetsförfrågningar från dina underordnade."
+msgstr "Här kan du visa och godkänna ledighetsansökningar från dina underställda."
 
 msgid "Here you can view all cancellation requests from your subordinates."
-msgstr "Här kan du se alla avbokningsförfrågningar från dina underordnade."
+msgstr "Här kan du se alla avbokningsbegäranden från dina underställda."
 
 msgid "Here you can view and approve leave requests if you are an approver to an employee."
-msgstr "Här kan du visa och godkänna ledighetsförfrågningar om du är en godkännande till en anställd."
+msgstr "Här kan du visa och godkänna ledighetsansökningar om du är godkännare för en anställd."
 
 msgid "Here you can view all your leave requests on a calendar."
-msgstr "Här kan du se alla dina ledighetsförfrågningar i en kalender."
+msgstr "Här kan du se alla dina ledighetsansökningar i en kalender."
 
 msgid "Here you can add and manage projects you are working on or assigned to."
-msgstr "Här kan du lägga till och hantera projekt du arbetar med eller tilldelas."
+msgstr "Här kan du lägga till och hantera projekt som du arbetar med eller har tilldelats."
 
 msgid "Here you can mark your attendance by punching in and punching out."
-msgstr "Här kan du markera ditt närvaro genom att slå in och slå ut."
+msgstr "Här kan du registrera din närvaro genom att stämpla in och stämpla ut."
 
 msgid "Here you can view and manage all pending, approved, rejected and submitted timesheets."
-msgstr "Här kan du se och hantera alla väntande, godkända, avvisade och inlämnade tidtabeller."
+msgstr "Här kan du visa och hantera alla väntande, godkända, avslagna och inskickade tidrapporter."
 
 msgid "Here you can manage of all your approved timesheets."
-msgstr "Här kan du hantera alla dina godkända tidtabeller."
+msgstr "Här kan du hantera alla dina godkända tidrapporter."
 
 msgid "Here you can manage of all your pending timesheets."
-msgstr "Här kan du hantera alla dina väntande tidtabeller."
+msgstr "Här kan du hantera alla dina väntande tidrapporter."
 
 msgid "Here you can view and approve timesheetes of your subordinates."
-msgstr "Här kan du se och godkänna tidsblad från dina underordnade."
+msgstr "Här kan du visa och godkänna tidrapporter från dina underställda."
 
 msgid "Here you can view and manage all your pending, approved, rejected and submitted attendance sheets."
-msgstr "Här kan du se och hantera alla dina väntande, godkända, avvisade och inlämnade närvaroblad."
+msgstr "Här kan du visa och hantera alla dina väntande, godkända, avslagna och inskickade närvarolistor."
 
 msgid "Here you can view all your approved attendance sheets."
-msgstr "Här kan du se alla dina godkända närvaroblad."
+msgstr "Här kan du se alla dina godkända närvarolistor."
 
 msgid "Here you can view all your pending attendance sheets."
-msgstr "Här kan du se alla dina väntande närvaroblad."
+msgstr "Här kan du se alla dina väntande närvarolistor."
 
 msgid "Here you can manage and approve attendance sheets of your subordinates."
-msgstr "Här kan du hantera och godkänna närvaroblad i dina underordnade."
+msgstr "Här kan du hantera och godkänna närvarolistor från dina underställda."
 
 msgid "Here you add an overtime request and view previous overtime requests."
-msgstr "Här lägger du till en övertidsförfrågan och visar tidigare övertidsförfrågningar."
+msgstr "Här kan du skicka en övertidsansökan och se tidigare övertidsansökningar."
 
 msgid "Here you can manage and approve overtime requests of your subordinates."
-msgstr "Här kan du hantera och godkänna övertidsförfrågningar från dina underordnade."
+msgstr "Här kan du hantera och godkänna övertidsansökningar från dina underställda."
 
 msgid "Here you can upload your personal documents to the system."
 msgstr "Här kan du ladda upp dina personliga dokument till systemet."
@@ -2718,58 +2719,58 @@ msgid "Here you can view all the company documents that are shared with you."
 msgstr "Här kan du se alla företagsdokument som delas med dig."
 
 msgid "Here you can view all your payslips. You can download your payslips as PDFs."
-msgstr "Här kan du se alla dina lönesätt. Du kan ladda ner dina lönesätt som PDF -filer."
+msgstr "Här kan du se alla dina lönespecifikationer. Du kan ladda ner dem som PDF-filer."
 
 msgid "Here you will find all the forms you need to fill out and all previous completed forms."
-msgstr "Här hittar du alla formulär du behöver fylla i och alla tidigare ifyllda formulär."
+msgstr "Här hittar du alla formulär du behöver fylla i samt alla tidigare ifyllda formulär."
 
 msgid "Here you can view all contact information of employees in the organization."
-msgstr "Här kan du se all kontaktinformation om anställda i organisationen."
+msgstr "Här kan du se kontaktuppgifter till alla anställda i organisationen."
 
 msgid "Here you can view all the training sessions available."
-msgstr "Här kan du se alla tillgängliga träningssessioner."
+msgstr "Här kan du se alla tillgängliga utbildningstillfällen."
 
 msgid "Here you can view all training sessions you have signed up for or assigned to."
-msgstr "Här kan du se alla träningspass som du har registrerat dig för eller tilldelats."
+msgstr "Här kan du se alla utbildningstillfällen du har anmält dig till eller blivit tilldelad."
 
 msgid "Here you can manage all the training sessions of your subordinates."
-msgstr "Här kan du hantera alla träningspass i dina underordnade."
+msgstr "Här kan du hantera alla utbildningstillfällen för dina underställda."
 
 msgid "Here you can view all the training sessions coordinated by you."
-msgstr "Här kan du se alla träningspass som är samordnade av dig."
+msgstr "Här kan du se alla utbildningstillfällen som du samordnar."
 
 msgid "Here you can manage all the self assessments you need to work on for your performance reviews."
-msgstr "Här kan du hantera alla självbedömningar du behöver arbeta med för dina prestationsrecensioner."
+msgstr "Här kan du hantera alla självutvärderingar som hör till dina utvecklingssamtal."
 
 msgid "Here you can provide feedback to your peers or subordinates."
-msgstr "Här kan du ge feedback till dina kamrater eller underordnade."
+msgstr "Här kan du ge återkoppling till dina kollegor eller underställda."
 
 msgid "Here you can submit and manage your travel requests."
-msgstr "Här kan du skicka och hantera dina reseförfrågningar."
+msgstr "Här kan du skicka och hantera dina reseansökningar."
 
 msgid "Here you can view and approve travel requests of your subordinates."
-msgstr "Här kan du visa och godkänna reseförfrågningar från dina underordnade."
+msgstr "Här kan du visa och godkänna reseansökningar från dina underställda."
 
 msgid "Here you can approve travel requests if you are an approver to certain employees."
-msgstr "Här kan du godkänna reseförfrågningar om du är en godkännare för vissa anställda."
+msgstr "Här kan du godkänna reseansökningar om du är godkännare för vissa anställda."
 
 msgid "Here you can submit and manage your expense requests."
-msgstr "Här kan du skicka och hantera dina kostnadsförfrågningar."
+msgstr "Här kan du skicka och hantera dina utläggsansökningar."
 
 msgid "Here you can manage and approve expenses requests of your subordinates."
-msgstr "Här kan du hantera och godkänna utgifter för dina underordnade."
+msgstr "Här kan du hantera och godkänna utläggsansökningar från dina underställda."
 
 msgid "Here you can approve expense requests if you are an approver to certain employees."
-msgstr "Här kan du godkänna kostnadsförfrågningar om du är en godkännare för vissa anställda."
+msgstr "Här kan du godkänna utläggsansökningar om du är godkännare för vissa anställda."
 
 msgid "Here you can view details of all your salary components."
-msgstr "Här kan du se detaljer om alla dina lönekomponenter."
+msgstr "Här kan du se uppgifter om alla dina lönekomponenter."
 
 msgid "Here you can view details of all the loans you have taken from the company."
-msgstr "Här kan du se detaljer om alla lån du har tagit från företaget."
+msgstr "Här kan du se uppgifter om alla lån du har tagit från företaget."
 
 msgid "Position"
-msgstr "Placera"
+msgstr "Tjänst"
 
 msgid "Application Date"
 msgstr "Ansökningsdatum"
@@ -2784,25 +2785,25 @@ msgid "New"
 msgstr "Ny"
 
 msgid "Screening"
-msgstr "Undersökning"
+msgstr "Urval"
 
 msgid "Assessment"
-msgstr "bedömning"
+msgstr "Bedömning"
 
 msgid "Interview Scheduled"
-msgstr "Intervju schemalagd"
+msgstr "Intervju inbokad"
 
 msgid "Offer"
 msgstr "Erbjudande"
 
 msgid "Hired"
-msgstr "Anlitade"
+msgstr "Anställd"
 
 msgid "Member"
 msgstr "Medlem"
 
 msgid "Attach File"
-msgstr "Bifoga fil "
+msgstr "Bifoga fil"
 
 msgid "Here you can define the different pay grades in your organization."
-msgstr "Här kan du definiera de olika lönegraderna i din organisation."
+msgstr "Här kan du definiera olika lönegrader i din organisation."
