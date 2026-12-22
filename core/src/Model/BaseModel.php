@@ -236,6 +236,18 @@ class BaseModel extends MySqlActiveRecord implements FinderProxy
         return false;
     }
 
+    /**
+     * Are this model's rows shared with every employee, even though it has an
+     * employee owner column? Lists of an employee-owned model are limited to the
+     * caller's own rows (Employee) or team (Manager) — see
+     * BaseService::getListScopeClause(). Return true only for data every employee
+     * is meant to see in full, and review which columns it exposes.
+     */
+    public function isSharedWithAllEmployees()
+    {
+        return false;
+    }
+
     public function getUserOnlyMeAccessField()
     {
         return "employee";

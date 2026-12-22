@@ -207,6 +207,50 @@ class DataQuery
     }
 
     /**
+     * Add filters that came from the request, as a JSON object of field => value.
+     *
+     * Filters already on the query win: a request can narrow a list further, but it
+     * can never replace or remove a filter the endpoint set itself (such as the
+     * employee a per-employee list belongs to). Anything that is not a JSON object
+     * is ignored.
+     *
+     * @param mixed $rawFilters
+     * @return $this
+     */
+    public function addRequestFilters($rawFilters)
+    {
+        $requested = is_string($rawFilters) ? json_decode($rawFilters, true) : $rawFilters;
+        if (!is_array($requested)) {
+            return $this;
+        }
+
+        if ($this->filters === null) {
+            $this->filters = new \stdClass();
+        }
+        if (is_array($this->filters)) {
+            $this->filters = (object) $this->filters;
+        }
+        if (!is_object($this->filters)) {
+            return $this;
+        }
+
+        foreach ($requested as $name => $value) {
+            if (!is_string($name) || !preg_match('/^[A-Za-z0-9_]+$/', $name)) {
+                continue;
+            }
+            if (property_exists($this->filters, $name)) {
+                continue;
+            }
+            $this->filters->{$name} = $value;
+        }
+
+        return $this;
+    }
+
+    /**
+     * Replaces every filter on the query. Do not pass request input to this: use
+     * addRequestFilters(), which keeps the filters the endpoint set.
+     *
      * @param $filters
      */
     public function setFilters($filters)

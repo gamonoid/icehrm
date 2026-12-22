@@ -76,29 +76,33 @@ class EmployeesAdminManager extends AbstractModuleManager
             }
         );
 
-        Macaw::get(
-            REST_API_PATH.'employees/me',
-            function () {
-                $empRestEndPoint = new EmployeeRestEndPoint();
-                $empRestEndPoint->process('get', 'me');
-            }
-        );
+        // Every user reads their own profile, and supervisors read their reports',
+        // so these are open to all users. Each handler checks whose record it is.
+        \Classes\RouteAccess::anyUser(function () {
+            Macaw::get(
+                REST_API_PATH.'employees/me',
+                function () {
+                    $empRestEndPoint = new EmployeeRestEndPoint();
+                    $empRestEndPoint->process('get', 'me');
+                }
+            );
 
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeRestEndPoint();
-                $empRestEndPoint->process('get', $pathParams);
-            }
-        );
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeRestEndPoint();
+                    $empRestEndPoint->process('get', $pathParams);
+                }
+            );
 
-        Macaw::get(
-            REST_API_PATH.'employees',
-            function () {
-                $empRestEndPoint = new EmployeeRestEndPoint();
-                $empRestEndPoint->process('listAll');
-            }
-        );
+            Macaw::get(
+                REST_API_PATH.'employees',
+                function () {
+                    $empRestEndPoint = new EmployeeRestEndPoint();
+                    $empRestEndPoint->process('listAll');
+                }
+            );
+        });
 
         Macaw::post(
             REST_API_PATH.'employees',
@@ -108,13 +112,17 @@ class EmployeesAdminManager extends AbstractModuleManager
             }
         );
 
-        Macaw::put(
-            REST_API_PATH.'employees/(:num)',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeRestEndPoint();
-                $empRestEndPoint->process('put', $pathParams);
-            }
-        );
+        // Employees update their own profile and managers their reports', so this
+        // is open to all users. The handler checks the caller may edit that employee.
+        \Classes\RouteAccess::anyUser(function () {
+            Macaw::put(
+                REST_API_PATH.'employees/(:num)',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeRestEndPoint();
+                    $empRestEndPoint->process('put', $pathParams);
+                }
+            );
+        });
 
         Macaw::delete(
             REST_API_PATH.'employees/(:num)',
@@ -124,94 +132,98 @@ class EmployeesAdminManager extends AbstractModuleManager
             }
         );
 
-        // Employee skills
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/skills',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeSkillsRestEndPoint();
-                $empRestEndPoint->process('listAll', $pathParams);
-            }
-        );
+        // An employee's own qualification, attendance, leave and status records.
+        // Open to all users: each handler checks the caller may see that employee.
+        \Classes\RouteAccess::anyUser(function () {
+            // Employee skills
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/skills',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeSkillsRestEndPoint();
+                    $empRestEndPoint->process('listAll', $pathParams);
+                }
+            );
 
-        // Employee education
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/educations',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeEducationRestEndpoint();
-                $empRestEndPoint->process('listAll', $pathParams);
-            }
-        );
+            // Employee education
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/educations',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeEducationRestEndpoint();
+                    $empRestEndPoint->process('listAll', $pathParams);
+                }
+            );
 
-        // Employee certifications
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/certifications',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeCertificationsRestEndpoint();
-                $empRestEndPoint->process('listAll', $pathParams);
-            }
-        );
+            // Employee certifications
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/certifications',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeCertificationsRestEndpoint();
+                    $empRestEndPoint->process('listAll', $pathParams);
+                }
+            );
 
-        // Employee languages
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/languages',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeLanguageRestEndpoint();
-                $empRestEndPoint->process('listAll', $pathParams);
-            }
-        );
+            // Employee languages
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/languages',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeLanguageRestEndpoint();
+                    $empRestEndPoint->process('listAll', $pathParams);
+                }
+            );
 
-        // Employee attendance summary (must be before /attendance to match first)
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/attendance/summary',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeAttendanceRestEndPoint();
-                $empRestEndPoint->process('getSummary', $pathParams);
-            }
-        );
+            // Employee attendance summary (must be before /attendance to match first)
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/attendance/summary',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeAttendanceRestEndPoint();
+                    $empRestEndPoint->process('getSummary', $pathParams);
+                }
+            );
 
-        // Employee attendance
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/attendance',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeAttendanceRestEndPoint();
-                $empRestEndPoint->process('listAll', $pathParams);
-            }
-        );
+            // Employee attendance
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/attendance',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeAttendanceRestEndPoint();
+                    $empRestEndPoint->process('listAll', $pathParams);
+                }
+            );
 
-        // Employee leaves summary (must be before /leaves to match first)
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/leaves/summary',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeLeavesRestEndPoint();
-                $empRestEndPoint->process('getSummary', $pathParams);
-            }
-        );
+            // Employee leaves summary (must be before /leaves to match first)
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/leaves/summary',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeLeavesRestEndPoint();
+                    $empRestEndPoint->process('getSummary', $pathParams);
+                }
+            );
 
-        // Employee leaves
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/leaves',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeLeavesRestEndPoint();
-                $empRestEndPoint->process('listAll', $pathParams);
-            }
-        );
+            // Employee leaves
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/leaves',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeLeavesRestEndPoint();
+                    $empRestEndPoint->process('listAll', $pathParams);
+                }
+            );
 
-        // Employee status
-        Macaw::get(
-            REST_API_PATH.'employees/(:num)/status',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeRestEndPoint();
-                $empRestEndPoint->process('getEmployeeStatusMessage', $pathParams);
-            }
-        );
+            // Employee status
+            Macaw::get(
+                REST_API_PATH.'employees/(:num)/status',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeRestEndPoint();
+                    $empRestEndPoint->process('getEmployeeStatusMessage', $pathParams);
+                }
+            );
 
-        Macaw::post(
-            REST_API_PATH.'employees/(:num)/status',
-            function ($pathParams) {
-                $empRestEndPoint = new EmployeeRestEndPoint();
-                $empRestEndPoint->process('setEmployeeStatusMessage', $pathParams);
-            }
-        );
+            Macaw::post(
+                REST_API_PATH.'employees/(:num)/status',
+                function ($pathParams) {
+                    $empRestEndPoint = new EmployeeRestEndPoint();
+                    $empRestEndPoint->process('setEmployeeStatusMessage', $pathParams);
+                }
+            );
+        });
 
 		Macaw::post(
 			REST_API_PATH.'employees/(:num)/create-user',

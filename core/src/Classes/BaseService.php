@@ -180,7 +180,7 @@ class BaseService
             // Not row-scoped by $userTables (empty under an admin module path). Restrict a
             // Manager to their own team so the admin module list cannot return every
             // employee's rows; Admin and all-employee-data roles are unaffected.
-            list($mgrClause, $mgrData) = $this->managerListScopeClause($obj);
+            list($mgrClause, $mgrData) = $this->listScopeClause($obj);
             LogManager::getInstance()->debug("Query: "."1=1".$mgrClause.$query.$orderBy);
             LogManager::getInstance()->debug("Query Data: ".print_r($queryData, true));
             $list = $finder->Find("1=1".$mgrClause.$query.$orderBy, array_merge($mgrData, $queryData));
@@ -860,7 +860,7 @@ class BaseService
             // Not row-scoped by $userTables (empty under an admin module path) and not a
             // subordinate query. Restrict a Manager to their own team; Admin and
             // all-employee-data roles are unaffected. See managerListScopeClause().
-            list($mgrClause, $mgrData) = $this->managerListScopeClause($obj);
+            list($mgrClause, $mgrData) = $this->listScopeClause($obj);
             $mgrQueryData = array_merge($mgrData, $queryData);
 
             // No "1=1" anchor: the clause already begins with " and ", and
@@ -2107,7 +2107,24 @@ class BaseService
      * Cached for the request so a 100-row page costs one lookup, not one per row.
      */
     /**
-     * Row restriction for a MANAGER's unscoped list, as an SQL fragment.
+     * Row restriction for a list that $userTables did not already scope, as an SQL
+     * fragment. It depends only on WHO is asking, never on what the request says
+     * (module path, filters, parameters), so no request can widen it:
+     *
+     *   - Employee / Restricted Employee: their own rows.
+     *   - Manager / Restricted Manager: their team's rows and their own.
+     *   - Admin levels and roles granted all-employee-data: unrestricted.
+     *
+     * Only employee-owned models are restricted. Lookup and config tables have no
+     * owner column and are untouched, as is a model that declares itself shared
+     * with every employee.
+     *
+     * Why $userTables is not enough: it is filled per MODULE. Module managers
+     * register their user classes only when MODULE_TYPE != 'admin', and the REST
+     * API defines no module type at all — so outside a user module path an
+     * employee-owned list was not row-scoped for an Employee.
+     *
+     * The Manager case, as first written:
      *
      * managerRecordScopeAllows() deliberately skips "get" because a list is "already
      * row-scoped by userTables" — but that list is MODULE-scoped. Module managers
@@ -2131,12 +2148,20 @@ class BaseService
      *
      * @return array [string $clause, array $values]
      */
-    public function getManagerListScopeClause($obj)
+    public function getListScopeClause($obj)
     {
-        return $this->managerListScopeClause($obj);
+        return $this->listScopeClause($obj);
     }
 
-    private function managerListScopeClause($obj)
+    /**
+     * @deprecated Use getListScopeClause(); the clause now also scopes Employees.
+     */
+    public function getManagerListScopeClause($obj)
+    {
+        return $this->listScopeClause($obj);
+    }
+
+    private function listScopeClause($obj)
     {
         $none = array('', array());
 
@@ -2144,7 +2169,15 @@ class BaseService
         if (empty($user) || empty($user->user_level)) {
             return $none;
         }
-        if (!in_array($user->user_level, array('Manager', 'Restricted Manager'), true)) {
+        $isManager = in_array($user->user_level, array('Manager', 'Restricted Manager'), true);
+        $isEmployee = in_array($user->user_level, array('Employee', 'Restricted Employee'), true);
+        if (!$isManager && !$isEmployee) {
+            return $none;
+        }
+
+        // A model can declare its rows shared with every employee (see
+        // BaseModel::isSharedWithAllEmployees()).
+        if ($obj->isSharedWithAllEmployees()) {
             return $none;
         }
 
@@ -2166,6 +2199,19 @@ class BaseService
         $columns = $obj->getColumns();
         if (is_array($columns) && !in_array($ownerField, $columns, true)) {
             return $none;
+        }
+
+        if ($isEmployee) {
+            // An Employee lists their own rows only. A supervisor's view of their
+            // reports' rows is the separate subordinate list (type=sub), which the
+            // model has to allow.
+            $ownId = $this->getCurrentProfileId();
+            if (empty($ownId)) {
+                // No profile — match nothing rather than everything.
+                return array(' and 1 = 0', array());
+            }
+
+            return array(' and ' . $ownerField . ' = ?', array((string) $ownId));
         }
 
         $ids = $this->accessibleEmployeeIds($obj->allowIndirectMapping());
@@ -2201,6 +2247,15 @@ class BaseService
         }
 
         return $this->accessibleEmployeeIdCache[$key];
+    }
+
+    /**
+     * Public accessor for projectForViewer(), for endpoints that load a record
+     * themselves instead of through getData()/getElement().
+     */
+    public function projectRecordForViewer($obj)
+    {
+        return $this->projectForViewer($obj);
     }
 
     private function projectForViewer($obj)

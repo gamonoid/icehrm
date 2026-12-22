@@ -8,7 +8,7 @@
  * classes only when MODULE_TYPE != 'admin', so under an admin module path (which a
  * Manager may legitimately request: attendance, overtime, projects, training,
  * travel, documents) $userTables is empty and the list fell through unrestricted,
- * returning every employee's rows. BaseService::getManagerListScopeClause() supplies
+ * returning every employee's rows. BaseService::getListScopeClause() supplies
  * the missing row restriction; this pins its decisions.
  *
  * Run:  php test/integration/security/ManagerListScopeTest.php
@@ -33,11 +33,11 @@ list($mgr, $sub, $other) = $ctx->ensureManagerFixture();
 
 $attendance = new \Attendance\Common\Model\Attendance();
 
-fwrite(STDOUT, "BaseService::getManagerListScopeClause — manager list row scope\n\n");
+fwrite(STDOUT, "BaseService::getListScopeClause — manager list row scope\n\n");
 
 // --- Manager: restricted to their own team ---------------------------------
 $ctx->actAsRealUser($mgr, 'Manager');
-list($clause, $values) = $bs->getManagerListScopeClause($attendance);
+list($clause, $values) = $bs->getListScopeClause($attendance);
 
 verdict('Manager gets a row restriction on an employee-owned model', $clause !== '');
 verdict('restriction targets the owner column', strpos($clause, 'employee in (') !== false);
@@ -49,18 +49,21 @@ verdict('placeholder count matches value count', substr_count($clause, '?') === 
 
 // --- Admin: unaffected -----------------------------------------------------
 $ctx->actAsRealUser($mgr, 'Admin');
-list($adminClause, $adminValues) = $bs->getManagerListScopeClause($attendance);
+list($adminClause, $adminValues) = $bs->getListScopeClause($attendance);
 verdict('Admin list is NOT restricted', $adminClause === '' && empty($adminValues));
 
-// --- Employee: not this gate's job (own-row scoping handles it) ------------
+// --- Employee: their own rows only, whatever the module context --------------
 $ctx->actAsRealUser($sub, 'Employee');
-list($empClause) = $bs->getManagerListScopeClause($attendance);
-verdict('Employee is not restricted by THIS clause (userTables scopes them)', $empClause === '');
+list($empClause, $empValues) = $bs->getListScopeClause($attendance);
+verdict(
+    'Employee list is restricted to their own rows',
+    strpos($empClause, 'employee = ?') !== false && array_map('strval', $empValues) === array((string) $sub)
+);
 
 // --- Lookup/config models (no employee owner) are untouched ----------------
 $ctx->actAsRealUser($mgr, 'Manager');
 if (class_exists('\\Jobs\\Common\\Model\\JobTitle')) {
-    list($lookupClause) = $bs->getManagerListScopeClause(new \Jobs\Common\Model\JobTitle());
+    list($lookupClause) = $bs->getListScopeClause(new \Jobs\Common\Model\JobTitle());
     verdict('lookup model (JobTitle) is not restricted', $lookupClause === '');
 }
 

@@ -174,7 +174,7 @@ class AttendanceStatus extends BaseModel
             return $employees;
         }
 
-        $scope = \Classes\BaseService::getInstance()->getManagerListScopeClause(new Employee());
+        $scope = \Classes\BaseService::getInstance()->getListScopeClause(new Employee());
         if (empty($scope[0])) {
             return $employees;
         }

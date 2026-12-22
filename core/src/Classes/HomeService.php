@@ -26,7 +26,7 @@ class HomeService
         }
 
         $isManager = !empty($base['isManager']);
-        $isAdminOrManager = in_array($user->user_level, array('Admin', 'Manager'), true);
+        $canViewOrgDashboard = DashboardService::canView($user);
 
         $data = array(
             'isManager' => $isManager,
@@ -40,10 +40,10 @@ class HomeService
             'teamStats' => isset($base['teamStats']) ? $base['teamStats'] : null,
         );
 
-        // Admin / Manager: a slim slice of the org dashboard (the full charts stay
-        // on the Organization Overview app). DashboardService itself gates on level.
+        // A slim slice of the org dashboard (the full charts stay on the
+        // Organization Overview app), for the users that app is enabled for.
         $admin = null;
-        if ($isAdminOrManager) {
+        if ($canViewOrgDashboard) {
             try {
                 $admin = (new DashboardService())->getData($user);
             } catch (\Throwable $e) {

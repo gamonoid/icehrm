@@ -25,7 +25,59 @@ class EditorService
 		if (empty($object)) {
 			return [];
 		}
+		// The role decides which actions a user has on a kind of record; it says
+		// nothing about WHICH records. A document attached to an employee's record
+		// is only for that employee and the people who manage them.
+		if (!self::recordInScope($object, $user)) {
+			return [];
+		}
 		return PermissionManager::checkGeneralAccess($object, $user);
+	}
+
+	/**
+	 * May the user work with this particular record?
+	 *
+	 * Admin levels and roles granted all employee data: any record. Everyone else:
+	 * a record that belongs to an employee only if it is their own or a
+	 * subordinate's. Records with no employee owner (a project, a company
+	 * document) are not restricted here.
+	 */
+	public static function recordInScope($object, $user = null) {
+		if (empty($user)) {
+			$user = BaseService::getInstance()->getCurrentUser();
+		}
+		if (empty($user) || empty($user->user_level)) {
+			return false;
+		}
+
+		$scopedLevels = ['Manager', 'Restricted Manager', 'Employee', 'Restricted Employee'];
+		if (!in_array($user->user_level, $scopedLevels, true)) {
+			return true;
+		}
+		if (\Employees\Common\Model\EmployeeAccess::hasAccessToAllEmployeeData()) {
+			return true;
+		}
+
+		if ($object instanceof \Employees\Common\Model\Employee) {
+			$ownerId = $object->id;
+		} else {
+			$ownerField = $object->getUserOnlyMeAccessField();
+			$ownerId = (!empty($ownerField) && isset($object->{$ownerField})) ? $object->{$ownerField} : null;
+		}
+		if (empty($ownerId)) {
+			return true;
+		}
+
+		$profileId = BaseService::getInstance()->getCurrentProfileId();
+		if (empty($profileId)) {
+			return false;
+		}
+		$accessibleIds = PermissionManager::getAccessibleEmployeeIds(
+			$profileId,
+			$object->allowIndirectMapping()
+		);
+
+		return in_array((string) $ownerId, array_map('strval', (array) $accessibleIds), true);
 	}
 
 	public static function getContent($objectName, $objectId, $field) {

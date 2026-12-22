@@ -41,37 +41,40 @@ class MetadataAdminManager extends AbstractModuleManager
 
     public function setupRestEndPoints()
     {
-        \Classes\Macaw::get(
-            REST_API_PATH.'meta/currency',
-            function () {
-                $restEndPoint = new MetadataRestEndPoint();
-                $restEndPoint->process('getCurrency', []);
-            }
-        );
+        // Reference data every user's forms and the mobile app need.
+        \Classes\RouteAccess::anyUser(function () {
+            \Classes\Macaw::get(
+                REST_API_PATH.'meta/currency',
+                function () {
+                    $restEndPoint = new MetadataRestEndPoint();
+                    $restEndPoint->process('getCurrency', []);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'meta/countries',
-            function () {
-                $restEndPoint = new MetadataRestEndPoint();
-                $restEndPoint->process('getCountries', []);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'meta/countries',
+                function () {
+                    $restEndPoint = new MetadataRestEndPoint();
+                    $restEndPoint->process('getCountries', []);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'meta/mobile-modules',
-            function () {
-                $restEndPoint = new MetadataRestEndPoint();
-                $restEndPoint->process('getMobileModules', []);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'meta/mobile-modules',
+                function () {
+                    $restEndPoint = new MetadataRestEndPoint();
+                    $restEndPoint->process('getMobileModules', []);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'meta/extensions',
-            function () {
-                $restEndPoint = new MetadataRestEndPoint();
-                $restEndPoint->process('getExtensions', []);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'meta/extensions',
+                function () {
+                    $restEndPoint = new MetadataRestEndPoint();
+                    $restEndPoint->process('getExtensions', []);
+                }
+            );
+        });
 
         // ---- Admin config / master-data CRUD (whitelisted models) ----
         // List the manageable config models

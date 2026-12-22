@@ -104,89 +104,94 @@ class LeavesAdminManager extends AbstractModuleManager
 
     public function setupRestEndPoints()
     {
-        \Classes\Macaw::get(
-            REST_API_PATH.'leave', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('getAllMyLeave', $pathParams);
-            }
-        );
+        // Every employee applies for and reads their own leave, and supervisors
+        // review their reports' leave, so these routes are open to all users. Each
+        // handler checks whose leave is involved.
+        \Classes\RouteAccess::anyUser(function () {
+            \Classes\Macaw::get(
+                REST_API_PATH.'leave', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('getAllMyLeave', $pathParams);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'leave/(:num)', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('getLeaveDetails', $pathParams);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'leave/(:num)', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('getLeaveDetails', $pathParams);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'leave/check/(:any)/(:any)/(:any)', function ($type, $start, $end) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('checkLeave', [$type, $start, $end]);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'leave/check/(:any)/(:any)/(:any)', function ($type, $start, $end) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('checkLeave', [$type, $start, $end]);
+                }
+            );
 
-        \Classes\Macaw::post(
-            REST_API_PATH.'leave/apply', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('apply', $pathParams);
-            }
-        );
+            \Classes\Macaw::post(
+                REST_API_PATH.'leave/apply', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('apply', $pathParams);
+                }
+            );
 
-        // Admin: apply for leave on behalf of another employee (body carries employeeId)
-        \Classes\Macaw::post(
-            REST_API_PATH.'leave/apply-for', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('applyFor', $pathParams);
-            }
-        );
+            // Admin: apply for leave on behalf of another employee (body carries employeeId)
+            \Classes\Macaw::post(
+                REST_API_PATH.'leave/apply-for', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('applyFor', $pathParams);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'leave/entitlement', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('getEntitlement', $pathParams);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'leave/entitlement', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('getEntitlement', $pathParams);
+                }
+            );
 
-        \Classes\Macaw::post(
-            REST_API_PATH.'leave/file-upload', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('uploadFile', []);
-            }
-        );
+            \Classes\Macaw::post(
+                REST_API_PATH.'leave/file-upload', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('uploadFile', []);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'leave/direct-reports', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('getDirectReportsLeave', $pathParams);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'leave/direct-reports', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('getDirectReportsLeave', $pathParams);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'leave/direct-reports/pending', function ($pathParams = null) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('getDirectReportsPendingLeave', $pathParams);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'leave/direct-reports/pending', function ($pathParams = null) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('getDirectReportsPendingLeave', $pathParams);
+                }
+            );
 
-        \Classes\Macaw::get(
-            REST_API_PATH.'leave/details/(:num)', function ($leaveId) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('getLeaveDetails', [$leaveId]);
-            }
-        );
+            \Classes\Macaw::get(
+                REST_API_PATH.'leave/details/(:num)', function ($leaveId) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('getLeaveDetails', [$leaveId]);
+                }
+            );
 
-        \Classes\Macaw::post(
-            REST_API_PATH.'leave/(:num)/approve', function ($leaveId) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('approveLeave', [$leaveId]);
-            }
-        );
+            \Classes\Macaw::post(
+                REST_API_PATH.'leave/(:num)/approve', function ($leaveId) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('approveLeave', [$leaveId]);
+                }
+            );
 
-        \Classes\Macaw::post(
-            REST_API_PATH.'leave/(:num)/reject', function ($leaveId) {
-                $restEndPoint = new LeaveRestEndPoint();
-                $restEndPoint->process('rejectLeave', [$leaveId]);
-            }
-        );
+            \Classes\Macaw::post(
+                REST_API_PATH.'leave/(:num)/reject', function ($leaveId) {
+                    $restEndPoint = new LeaveRestEndPoint();
+                    $restEndPoint->process('rejectLeave', [$leaveId]);
+                }
+            );
+        });
     }
 }

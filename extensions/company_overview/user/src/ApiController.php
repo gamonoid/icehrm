@@ -69,7 +69,9 @@ class ApiController extends IceApiController
                 'date_start' => $leaveItem->date_start,
                 'date_end' => $leaveItem->date_end,
                 'leave_type' => $leaveItem->leave_type,
-                'details' => $leaveItem->details,
+                // No 'details': the reason an employee gave for their leave is
+                // between them and the people who approve it, and this list is
+                // shown to everyone.
             ];
         }
 

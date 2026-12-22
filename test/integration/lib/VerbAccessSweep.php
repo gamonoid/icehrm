@@ -393,6 +393,12 @@ class VerbAccessSweep
         'CalculationHook', 'CustomField', 'Document',
         'CompanyStructure', 'Course',
         'Client', 'Project', 'TravelProject',
+        // The company calendar and leave setup every employee's leave screen reads,
+        // and the lookups behind their own forms.
+        'HoliDay', 'WorkDay', 'LeaveType', 'LeavePeriod',
+        'WorkLocation', 'ImmigrationDocument', 'KudosValue',
+        // Kudos are public by design: every employee may read all of them.
+        'Kudos',
     );
 
     /**

@@ -296,7 +296,7 @@ class AppShellRestEndPoint extends RestEndPoint
      */
     public function getDashboard(User $user)
     {
-        if ($user->user_level !== 'Admin' && $user->user_level !== 'Manager') {
+        if (!DashboardService::canView($user)) {
             return new IceResponse(IceResponse::ERROR, 'Not allowed', 403);
         }
         $data = $this->safeCall(function () use ($user) {

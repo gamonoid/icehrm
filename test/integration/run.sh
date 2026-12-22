@@ -10,7 +10,8 @@
 #
 # The tests run as a PHP CLI process inside the `icehrm-testing` container, against
 # the `mysql-testing` DB (seeded from docker/init.sql). They connect via the app's
-# own DB layer, so nginx/php-fpm need not be healthy — we use `compose run`, not `up`.
+# own DB layer. The app container is started too, for the tests that call the REST API
+# over HTTP.
 set -euo pipefail
 cd "$(dirname "$0")/../.."   # repo root
 
@@ -78,6 +79,18 @@ for i in $(seq 1 60); do
   fi
   sleep 2
   if [ "$i" = "60" ]; then echo "   MySQL did not become ready" >&2; exit 1; fi
+done
+
+# The HTTP tests (e.g. security/RestHttpAccessTest.php) call the REST API through the
+# real entry points, so the app container has to be serving as well.
+echo ">> starting icehrm-testing (the app the HTTP tests call)"
+$COMPOSE up -d icehrm-testing
+for i in $(seq 1 30); do
+  if $COMPOSE exec -T icehrm-testing sh -c 'curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8090/app/api/echo' 2>/dev/null | grep -q 200; then
+    echo "   app ready"; break
+  fi
+  sleep 2
+  if [ "$i" = "30" ]; then echo "   the app did not become ready; HTTP tests will fail" >&2; fi
 done
 
 rc=0

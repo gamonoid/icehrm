@@ -71,6 +71,7 @@ class RestApiAuthGate extends RestEndPoint
         ) {
             BaseService::getInstance()->setCurrentUser($validation->getData());
             SessionUtils::saveSessionObject('user', $validation->getData());
+            self::authorize($uri, $method, $validation->getData());
             return;
         }
 
@@ -78,6 +79,7 @@ class RestApiAuthGate extends RestEndPoint
         $sessionUser = SessionUtils::getSessionObject('user');
         if (!empty($sessionUser) && !empty($sessionUser->id)) {
             BaseService::getInstance()->setCurrentUser($sessionUser);
+            self::authorize($uri, $method, $sessionUser);
             return;
         }
 
@@ -90,9 +92,73 @@ class RestApiAuthGate extends RestEndPoint
     }
 
     /**
+     * Refuse the request unless the route's access policy allows this user.
+     *
+     * Authentication alone is not enough: every route carries a policy recorded
+     * when it was registered (see RouteAccess). A request that matches no route is
+     * let through, so the dispatcher answers it with its usual 404.
+     */
+    private static function authorize($uri, $method, $user)
+    {
+        foreach (self::matchingPolicies($uri, $method) as $policy) {
+            if (!RouteAccess::allows($policy, $user)) {
+                header('Content-Type: application/json');
+                http_response_code(403);
+                echo json_encode([
+                    'error' => [[['code' => 403, 'message' => 'Not allowed']]],
+                ]);
+                exit;
+            }
+        }
+    }
+
+    /**
+     * The access policies of the routes the dispatcher would run for this
+     * request. Mirrors the dispatcher: routes that match the path exactly win;
+     * otherwise every pattern route that matches is used.
+     *
+     * @return array[]
+     */
+    public static function matchingPolicies($uri, $method)
+    {
+        $path = self::normalize($uri);
+        $method = strtoupper($method);
+
+        $searches = array_keys(IceRoute::$patterns);
+        $replaces = array_values(IceRoute::$patterns);
+
+        $exact = array();
+        $byPattern = array();
+        foreach (IceRoute::$routes as $index => $route) {
+            $routeMethod = IceRoute::$methods[$index];
+            if ($routeMethod !== $method && $routeMethod !== 'ANY') {
+                continue;
+            }
+            $policy = isset(IceRoute::$access[$index])
+                ? IceRoute::$access[$index]
+                : array('type' => RouteAccess::TYPE_NONE);
+
+            $routePath = self::normalize(str_replace('//', '/', $route));
+            if ($routePath === $path) {
+                $exact[] = $policy;
+                continue;
+            }
+            if (strpos($routePath, ':') === false && strpos($routePath, '(') === false) {
+                continue;
+            }
+            $pattern = str_replace($searches, $replaces, $routePath);
+            if (preg_match('#^' . $pattern . '$#', $path)) {
+                $byPattern[] = $policy;
+            }
+        }
+
+        return !empty($exact) ? $exact : $byPattern;
+    }
+
+    /**
      * Check the request against the public route allowlist.
      */
-    private static function isPublic($uri, $method)
+    public static function isPublic($uri, $method)
     {
         $path = self::normalize($uri);
         $method = strtoupper($method);

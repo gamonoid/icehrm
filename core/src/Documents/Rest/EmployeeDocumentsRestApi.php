@@ -45,7 +45,7 @@ JSON;
         $query->setLength($limit);
 
         if (!empty($_GET['filters'])) {
-            $query->setFilters($_GET['filters']);
+            $query->addRequestFilters($_GET['filters']);
         }
 
         if (isset($_GET['sortField']) && !empty($_GET['sortField'])) {

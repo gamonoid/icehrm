@@ -21,19 +21,25 @@ class Reaction extends BaseModel
         return array("get", "element", "add", "save", "delete");
     }
 
+    /**
+     * Reactions are read and toggled through the reactions API
+     * (Reactions\Rest\ReactionRestEndPoint). The generic data paths cannot tell
+     * whether the caller may see the post or kudos a reaction is on, so they only
+     * give a user their own reactions.
+     */
     public function getManagerAccess()
     {
-        return array("get", "element");
+        return array();
     }
 
     public function getUserAccess()
     {
-        return array("get", "element");
+        return array();
     }
 
     public function getUserOnlyMeAccess()
     {
-        return array("get", "element", "add", "delete");
+        return array("get", "element", "delete");
     }
 
     public function getUserOnlyMeAccessField()
