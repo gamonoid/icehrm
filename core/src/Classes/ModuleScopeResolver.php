@@ -100,7 +100,9 @@ class ModuleScopeResolver
             if (empty($module) || empty($module->id)) {
                 return false;
             }
-            return ModuleAccessService::getInstance()->isModuleEnabledForUser($module->id, $user);
+            // Enabled for the user, or one of the self-service modules every
+            // logged-in user has (which includes users at a restricted level).
+            return ModuleAccessService::getInstance()->mayUserOpenModule($module->id, $user);
         } catch (\Throwable $e) {
             return false;
         }

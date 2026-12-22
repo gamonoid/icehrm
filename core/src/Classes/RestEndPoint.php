@@ -66,7 +66,7 @@ class RestEndPoint
         }
 
         if ($user->user_level !== 'Admin') {
-            if ($user->user_level === 'Manager') {
+            if (in_array($user->user_level, array('Manager', 'Restricted Manager'), true)) {
                 if (!PermissionManager::manipulationAllowed(
                     BaseService::getInstance()->getCurrentProfileId(),
                     $employee
@@ -74,11 +74,9 @@ class RestEndPoint
                 ) {
                     return new IceResponse(IceResponse::ERROR, self::RESPONSE_ERR_PERMISSION_DENIED, 403);
                 }
-            } elseif ($user->user_level === 'Employee'
-                && $employeeId != BaseService::getInstance()->getCurrentProfileId()
-            ) {
-                return new IceResponse(IceResponse::ERROR, self::RESPONSE_ERR_PERMISSION_DENIED, 403);
-            } elseif ($user->user_level !== 'Employee' &&  $user->user_level !== 'Manager') {
+            } elseif ($employeeId != BaseService::getInstance()->getCurrentProfileId()) {
+                // Everyone else — an Employee, and the restricted levels, which used
+                // to be refused even their own record — may act on themselves only.
                 return new IceResponse(IceResponse::ERROR, self::RESPONSE_ERR_PERMISSION_DENIED, 403);
             }
         }
