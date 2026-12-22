@@ -80,9 +80,17 @@ class ModuleScopeResolver
             $dbGroup = 'user';
             $lookup = $name;
         } elseif ($group === 'extension') {
-            $dbGroup = 'extension';
+            // Check the exact module (name and admin/user type) the request names,
+            // not just the extension name: the type decides the data scope.
             $parts = explode('|', $name);
-            $lookup = $parts[0];
+            if (count($parts) !== 2
+                || !preg_match(self::NAME_RE, $parts[0])
+                || !in_array($parts[1], array('admin', 'user'), true)
+            ) {
+                return false;
+            }
+            $dbGroup = 'extension';
+            $lookup = $parts[0] . '|' . $parts[1];
         } else {
             return false;
         }
