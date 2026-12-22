@@ -20,6 +20,13 @@ class ExtensionManager
             }
             $extensionsInDB[$dbm->name][$dbm->mod_group] = $dbm;
             ModuleAccessService::getInstance()->setModule($dbm->name, self::GROUP, $dbm);
+            // An extension can have an admin and a user module under the same name,
+            // so also register each one by name and type (e.g. "onboarding|admin").
+            ModuleAccessService::getInstance()->setModule(
+                $dbm->name . '|' . $dbm->mod_group,
+                self::GROUP,
+                $dbm
+            );
         }
 
         return $extensionsInDB;
