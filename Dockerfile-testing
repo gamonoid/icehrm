@@ -1,45 +1,62 @@
-version: "3.5"
+FROM alpine:3.21
+LABEL Maintainer="Thilina, Pituwala <thilina@icehrm.com>" \
+      Description="IceHrm testing container (Nginx & PHP-FPM 8.3 on Alpine) — mirrors Dockerfile, plus the CLI integration-test harness."
 
-# Distinct project name so this stack NEVER collides with the dev stack in
-# docker-compose.yaml. Both files define an `icehrm` service; without this, Compose
-# derives the project from the directory name (`icehrm-pro`) for both, and a testing
-# `up`/`run`/`build` would recreate the dev web container and overwrite its image.
-name: icehrm-testing
+# Install packages — same set as Dockerfile. The bundled php CLI runs the
+# integration tests; the web stack (nginx/php-fpm) mirrors prod for parity.
+#
+# No nodejs: payroll-column and data-import JavaScript is evaluated in-process by
+# Utils\Js\JsSandbox, a PHP interpreter for a restricted JavaScript subset. It used to
+# be shelled out to `node core/execute/execute.js` and run inside vm2, which meant the
+# feature silently produced nothing on any image without node — including prod, which
+# never had it.
+# Explicit php83-* packages: the unversioned `php` meta-package follows whatever the
+# Alpine release considers default and would silently change the PHP version.
+RUN apk --no-cache add php83 php83-fpm php83-opcache php83-mysqli php83-openssl php83-curl \
+    php83-zlib php83-xml php83-phar php83-intl php83-dom php83-simplexml php83-xmlreader php83-ctype php83-session \
+    php83-mbstring php83-gd php83-tokenizer php83-zip php83-fileinfo php83-iconv php83-pdo php83-pdo_mysql php83-xmlwriter \
+    nginx supervisor curl
 
-services:
-  mysql-testing:
-    image: mysql:8.0.32
-    ports:
-      # Loopback only — an unauthenticated MySQL on 0.0.0.0 is reachable by anything
-      # on the same network (coffee-shop wifi, corporate LAN).
-      - 127.0.0.1:9307:3306
-    environment:
-      MYSQL_ROOT_PASSWORD: IceHrmR00t
-      MYSQL_USER: testing
-      MYSQL_PASSWORD: testing
-      MYSQL_DATABASE: icehrm
-    volumes:
-      - ./docker/init.sql:/docker-entrypoint-initdb.d/setup.sql
-      - ./docker/testing/db_data:/var/lib/mysql
+# Configure nginx
+COPY docker/testing/config/nginx.conf /etc/nginx/nginx.conf
 
-  icehrm:
-    build:
-      context: ./
-      dockerfile: Dockerfile-testing
-    ports:
-      # 8090 is the port nginx actually listens on in this image
-      # (docker/testing/config/nginx.conf, and Dockerfile-testing EXPOSE/HEALTHCHECK).
-      # Dev uses 8080 and prod 8070; this mapping had been copied from dev, so the
-      # container came up healthy — the healthcheck probes 8090 from inside — while
-      # http://localhost:9380 hit container port 8080 where nothing was listening.
-      - 9380:8090
-    environment:
-      ICE_CONFIG_FILE: ../docker/testing/config/config.php
-    volumes:
-      - .:/var/www/html
-    extra_hosts:
-      - "dascore.org:192.168.65.254"
-      - "admin.dascore.org:192.168.65.254"
+# Configure PHP-FPM
+COPY docker/testing/config/fpm-pool.conf /etc/php83/php-fpm.d/www.conf
+COPY docker/testing/config/php.ini /etc/php83/conf.d/custom.ini
 
-volumes:
-  db_data:
+# Configure supervisord
+COPY docker/testing/config/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Setup document root
+RUN mkdir -p /var/www/html
+
+# Make sure files/folders needed by the processes are accessable when they run under the nobody user
+RUN chown -R nobody:nobody /var/www/html && \
+  chown -R nobody:nobody /run && \
+  chown -R nobody:nobody /var/lib/nginx && \
+  chown -R nobody:nobody /var/log/nginx
+
+# Switch to use a non-root user from here on
+USER nobody
+
+# Add application. docker-compose-testing.yaml also bind-mounts the repo over
+# /var/www/html, so the tests always run against the live working tree; these COPYs
+# only matter when the image is run without that mount.
+WORKDIR /var/www/html
+COPY --chown=nobody ./app /var/www/html/app/
+COPY --chown=nobody ./core /var/www/html/core/
+COPY --chown=nobody ./extensions /var/www/html/extensions/
+COPY --chown=nobody ./web /var/www/html/web/
+COPY --chown=nobody ./test /var/www/html/test/
+COPY --chown=nobody ./index.php /var/www/html/index.php
+COPY --chown=nobody ./docker/testing/config/config.php /var/www/html/app/config.php
+COPY --chown=nobody ./docker/testing/config/reset-db.php /var/www/html/app/reset-db.php
+
+# Expose the port nginx is reachable on
+EXPOSE 8090
+
+# Let supervisord start nginx & php-fpm
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+
+# Configure a healthcheck to validate that everything is up&running
+HEALTHCHECK --timeout=10s CMD curl --silent --fail http://127.0.0.1:8090/fpm-ping

@@ -8,7 +8,7 @@
 #   test/integration/run.sh EmployeeElementAccessTest       # path prefix and .php suffix optional
 #   test/integration/run.sh EmployeeElement OnlyMe   # several; unknown names list the available tests
 #
-# The tests run as a PHP CLI process inside the `icehrm` testing container, against
+# The tests run as a PHP CLI process inside the `icehrm-testing` container, against
 # the `mysql-testing` DB (seeded from docker/init.sql). They connect via the app's
 # own DB layer, so nginx/php-fpm need not be healthy — we use `compose run`, not `up`.
 set -euo pipefail
@@ -67,8 +67,9 @@ if [ "$FRESH" = "1" ]; then
   rm -rf docker/testing/db_data
 fi
 
-echo ">> building + starting mysql-testing"
-$COMPOSE up -d --build mysql-testing
+echo ">> building icehrm-testing + starting mysql-testing"
+$COMPOSE build icehrm-testing
+$COMPOSE up -d mysql-testing
 
 echo ">> waiting for MySQL to accept connections"
 for i in $(seq 1 60); do
@@ -82,7 +83,7 @@ done
 rc=0
 for t in "${TESTS[@]}"; do
   echo ">> running test/integration/$t"
-  $COMPOSE run --rm --no-deps icehrm \
+  $COMPOSE run --rm --no-deps icehrm-testing \
     php -d xdebug.mode=off "/var/www/html/test/integration/$t" || rc=$?
 done
 
