@@ -277,7 +277,7 @@ if (!isset($_REQUEST['objects'])) {
             // restricted to their own team, so the paging total must be too — otherwise
             // iTotalRecords still discloses the company-wide row count.
             list($mgrClause, $mgrData) = \Classes\BaseService::getInstance()
-                ->getManagerListScopeClause($obj);
+                ->getListScopeClause($obj);
             $totalRows = $obj->getTotalCount(
                 $mgrClause.$countFilterQuery.$searchQuery,
                 array_merge($mgrData, $countFilterQueryData, $searchQueryData)

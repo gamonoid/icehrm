@@ -39,24 +39,28 @@ class UsersAdminManager extends AbstractModuleManager
 
     public function setupRestEndPoints()
     {
-        Macaw::post(
-            REST_API_PATH.'oauth/token',
-            function ($pathParams) {
-                $userRestEndpoint = new UserRestEndPoint();
-                $userRestEndpoint->process('post', $pathParams, false);
-            }
-        );
+        // Login is public (see RestApiAuthGate). Changing your own password and
+        // reacting to posts are open to all users.
+        \Classes\RouteAccess::anyUser(function () {
+            Macaw::post(
+                REST_API_PATH.'oauth/token',
+                function ($pathParams) {
+                    $userRestEndpoint = new UserRestEndPoint();
+                    $userRestEndpoint->process('post', $pathParams, false);
+                }
+            );
 
-		Macaw::post(
-			REST_API_PATH.'user/password',
-			function () {
-				$userRestEndpoint = new UserRestEndPoint();
-				$userRestEndpoint->process('updatePassword');
-			}
-		);
+    		Macaw::post(
+    			REST_API_PATH.'user/password',
+    			function () {
+    				$userRestEndpoint = new UserRestEndPoint();
+    				$userRestEndpoint->process('updatePassword');
+    			}
+    		);
 
-        // Generic emoji reactions (core/src/Reactions). Registered here because the
-        // users module is always loaded, so the routes exist on every install.
-        (new ReactionRestEndPoint())->registerEndPoints();
+            // Generic emoji reactions (core/src/Reactions). Registered here because the
+            // users module is always loaded, so the routes exist on every install.
+            (new ReactionRestEndPoint())->registerEndPoints();
+        });
     }
 }

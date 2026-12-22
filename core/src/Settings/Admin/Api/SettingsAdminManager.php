@@ -45,13 +45,16 @@ class SettingsAdminManager extends AbstractModuleManager
 
     public function setupRestEndPoints()
     {
-        \Classes\Macaw::get(
-            REST_API_PATH.'settings',
-            function () {
-                $restEndPoint = new SettingsRestEndPoint();
-                $restEndPoint->process('getMobileSettings', []);
-            }
-        );
+        // The few display settings every user's app needs. Saving stays limited to this module's users.
+        \Classes\RouteAccess::anyUser(function () {
+            \Classes\Macaw::get(
+                REST_API_PATH.'settings',
+                function () {
+                    $restEndPoint = new SettingsRestEndPoint();
+                    $restEndPoint->process('getMobileSettings', []);
+                }
+            );
+        });
 
         \Classes\Macaw::post(
             REST_API_PATH.'settings/save',

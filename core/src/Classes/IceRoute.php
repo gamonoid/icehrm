@@ -23,6 +23,12 @@ class IceRoute
 
     public static $callbacks = array();
 
+    /**
+     * The access policy of each route, by the same index as $routes. Set when the
+     * route is registered (see RouteAccess) and enforced by RestApiAuthGate.
+     */
+    public static $access = array();
+
     public static $patterns = array(
         ':any' => '[^/]+',
         ':num' => '[0-9]+',
@@ -43,6 +49,7 @@ class IceRoute
         array_push(self::$routes, $uri);
         array_push(self::$methods, strtoupper($method));
         array_push(self::$callbacks, $callback);
+        array_push(self::$access, RouteAccess::current());
 
         return $uri;
     }

@@ -26,20 +26,12 @@ if(\Classes\SettingsManager::getInstance()->getSetting('Api: REST Api Enabled') 
         exit();
     }
 
-    $echoRoute = \Classes\Macaw::get(REST_API_PATH . 'echo', function () {
-        echo "Echo " . rand();
-    });
-
-    \Utils\LogManager::getInstance()->info('Api registered URI: '.$echoRoute);
-
-    require __DIR__ . '/appshell-routes.php';
-
-    $moduleManagers = \Classes\BaseService::getInstance()->getModuleManagers();
-
-    foreach ($moduleManagers as $moduleManagerObj) {
-
-        $moduleManagerObj->setupRestEndPoints();
-    }
+    // Register every route with its access policy (see \Classes\RouteAccess):
+    // module routes are limited to the users the module is enabled for, unless
+    // a route is explicitly opened to every logged-in user.
+    \Classes\RouteAccess::registerApplicationRoutes(
+        \Classes\BaseService::getInstance()->getModuleManagers()
+    );
     $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     $method = $_SERVER['REQUEST_METHOD'];
     \Utils\LogManager::getInstance()->debug('Api dispatch URI: '.$uri);

@@ -56,7 +56,7 @@ class ApiController extends IceApiController
     public function registerEndPoints()
     {
         // --- context -----------------------------------------------------------------
-        $this->route(self::GET, 'onboarding/context', function ($rest, $user) {
+        $this->openRoute(self::GET, 'onboarding/context', function ($rest, $user) {
             $isHr = OnboardingAccess::isHr($user);
             $this->ok($rest, array(
                 'is_hr' => $isHr,
@@ -199,7 +199,7 @@ class ApiController extends IceApiController
             ));
         });
 
-        $this->route(self::GET, 'onboarding/assets', function ($rest, $user) {
+        $this->openRoute(self::GET, 'onboarding/assets', function ($rest, $user) {
             // HR, or whoever owns an open "hand over an asset" step.
             $allowed = OnboardingAccess::isHr($user);
             $me = OnboardingAccess::currentEmployeeId();
@@ -331,7 +331,7 @@ class ApiController extends IceApiController
             $this->ok($rest, $steps->managerOptions($o));
         });
 
-        $this->route(self::POST, 'onboarding/steps/(:num)/(approve|request-changes|skip|retry|done)', function ($rest, $user, $id, $action) {
+        $this->openRoute(self::POST, 'onboarding/steps/(:num)/(approve|request-changes|skip|retry|done)', function ($rest, $user, $id, $action) {
             $steps = new StepService();
             $step = $steps->find($id);
             if ($step === null) {
@@ -365,7 +365,7 @@ class ApiController extends IceApiController
             $this->result($rest, array('id' => (int) $id), $error === null ? array() : array($error));
         });
 
-        $this->route(self::GET, 'onboarding/employees/(:num)/onboarding', function ($rest, $user, $employeeId) {
+        $this->openRoute(self::GET, 'onboarding/employees/(:num)/onboarding', function ($rest, $user, $employeeId) {
             $service = new OnboardingService();
             // Cancelled onboardings too, so HR can reach (and delete) them from the profile.
             $o = $service->findForEmployee($employeeId, true);
@@ -384,13 +384,13 @@ class ApiController extends IceApiController
         });
 
         // --- step owners --------------------------------------------------------------
-        $this->route(self::GET, 'onboarding/me/tasks', function ($rest, $user) {
+        $this->openRoute(self::GET, 'onboarding/me/tasks', function ($rest, $user) {
             $isHr = OnboardingAccess::isHr($user);
             $done = !empty($_GET['done']);
             $this->ok($rest, (new StepService())->myTasks($user, OnboardingAccess::currentEmployeeId(), $isHr, $done));
         });
 
-        $this->route(self::POST, 'onboarding/me/tasks/(:num)/done', function ($rest, $user, $id) {
+        $this->openRoute(self::POST, 'onboarding/me/tasks/(:num)/done', function ($rest, $user, $id) {
             $steps = new StepService();
             $step = $steps->find($id);
             if ($step === null || $step['owner_type'] === 'new_hire') {
@@ -406,7 +406,7 @@ class ApiController extends IceApiController
         });
 
         // --- the new hire -------------------------------------------------------------
-        $this->route(self::GET, 'onboarding/me', function ($rest, $user) {
+        $this->openRoute(self::GET, 'onboarding/me', function ($rest, $user) {
             $employeeId = OnboardingAccess::currentEmployeeId();
             $service = new OnboardingService();
             $o = $employeeId === null ? null : $service->findForEmployee($employeeId);
@@ -433,7 +433,7 @@ class ApiController extends IceApiController
             $this->ok($rest, $data);
         });
 
-        $this->route(self::POST, 'onboarding/me/steps/(:num)', function ($rest, $user, $id) {
+        $this->openRoute(self::POST, 'onboarding/me/steps/(:num)', function ($rest, $user, $id) {
             $employeeId = OnboardingAccess::currentEmployeeId();
             $steps = new StepService();
             $step = $steps->find($id);
@@ -449,7 +449,7 @@ class ApiController extends IceApiController
             $this->result($rest, array('id' => (int) $id), $error === null ? array() : array($error));
         });
 
-        $this->route(self::POST, 'onboarding/me/upload', function ($rest, $user) {
+        $this->openRoute(self::POST, 'onboarding/me/upload', function ($rest, $user) {
             $employeeId = OnboardingAccess::currentEmployeeId();
             $o = $employeeId === null ? null : (new OnboardingService())->findForEmployee($employeeId);
             // Also after completion, to replace a document HR sent back.
@@ -485,6 +485,19 @@ class ApiController extends IceApiController
      * Register a route whose handler gets ($rest, $user, ...pathParams) after the caller
      * is authenticated. Unexpected errors become a 500 with a generic message.
      */
+    /**
+     * A route every logged-in user may call: a new hire's own onboarding and the
+     * tasks assigned to an employee. Other routes belong to the admin module and
+     * are limited to its users (see \Classes\RouteAccess). The handler still
+     * checks that the record belongs to the caller.
+     */
+    private function openRoute($method, $path, callable $handler)
+    {
+        \Classes\RouteAccess::anyUser(function () use ($method, $path, $handler) {
+            $this->route($method, $path, $handler);
+        });
+    }
+
     private function route($method, $path, callable $handler)
     {
         self::register(REST_API_PATH . $path, $method, function () use ($handler, $path) {
