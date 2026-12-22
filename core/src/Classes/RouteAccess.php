@@ -13,7 +13,9 @@ namespace Classes;
  *   - A route registered by a module (setupRestEndPoints) belongs to that module
  *     and may only be called by users the module is enabled for — the same
  *     user_levels / user_roles rule that decides whether the module shows in the
- *     menu. A route in an Admin-only module is Admin-only by default.
+ *     menu. A route in an Admin-only module is Admin-only by default. A module
+ *     in the Employee view (its user_levels include Employee) is open to every
+ *     logged-in user, as that view is.
  *
  *   - A route that every logged-in user may call must say so, by registering
  *     inside RouteAccess::anyUser(). This is for routes in a module that is not
@@ -138,7 +140,10 @@ class RouteAccess
                 if (empty($module) || empty($module->id)) {
                     return false;
                 }
-                return (bool) $service->isModuleEnabledForUser($module->id, $user);
+                // The module is enabled for the user, or it is one of the
+                // self-service modules every logged-in user has (the Employee
+                // view) — which includes users at a restricted level.
+                return $service->mayUserOpenModule($module->id, $user);
             } catch (\Throwable $e) {
                 return false;
             }
