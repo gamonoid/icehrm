@@ -1,8 +1,13 @@
 # Testing stack. Host ports use the 918x/938x block so this can run alongside
 # the dev stack, icehrm-pro and the release-test stacks.
+#
+# A distinct project name keeps these containers apart from the dev stack and from
+# icehrm-pro's testing stack (project `icehrm-testing`).
+name: icehrm-oss-testing
+
 services:
   mysql-testing:
-    image: mysql:5.7
+    image: mysql:8.0.32
     ports:
       - 127.0.0.1:9387:3306
     environment:
@@ -22,6 +27,12 @@ services:
       # Host 9183 -> container 8090. Cypress reaches the app over the compose
       # network at http://icehrm-testing:8090, so it is unaffected by this.
       - 9183:8090
+    environment:
+      ICE_CONFIG_FILE: ../docker/testing/config/config.php
+    # Bind-mount the repo so the integration tests (test/integration/run.sh) run
+    # against the working tree, not the copy baked into the image.
+    volumes:
+      - .:/var/www/html
     logging:
       driver: none
     depends_on:

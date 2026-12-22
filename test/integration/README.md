@@ -39,7 +39,7 @@ test/integration/run.sh EmployeeElement # one test — exact file name, name wit
                                         # ambiguous names list the available tests
 
 # a single test, or against an already-running container:
-docker compose -f docker-compose-testing.yaml run --rm --no-deps icehrm \
+docker compose -f docker-compose-testing.yaml run --rm --no-deps icehrm-testing \
   php -d xdebug.mode=off test/integration/security/EmployeeElementAccessTest.php
 ```
 
