@@ -50,7 +50,7 @@
  *   SKIP      — not employee-owned, or the model cannot be listed at all.
  *
  * Run:  php test/integration/security/DataListAccessTest.php
- * Exit 0 = clean; 1 = any LEAK.
+ * Exit 0 = clean; 1 = any LEAK, or a list query that failed and so could not be checked.
  */
 
 require __DIR__ . '/../bootstrap.php';
@@ -72,7 +72,8 @@ foreach (array($mgr, $sub, $other) as $emp) {
 }
 
 fwrite(STDOUT, "Manager=$mgr, direct report=$sub, unrelated=$other\n");
-fwrite(STDOUT, "Listing through BaseService::getData() exactly as data.php does.\n\n");
+fwrite(STDOUT, "Listing through BaseService::getData() exactly as data.php does.\n");
+fwrite(STDOUT, "Module context: " . (defined('MODULE_PATH') ? MODULE_PATH : 'none (as the REST API runs)') . "\n\n");
 
 /**
  * List $model as the given actor, with or without the data.php `type=sub` switch,
@@ -87,7 +88,14 @@ $listAs = function ($model, $empId, $level, $isSub) use ($ctx, $bs, $userIds) {
 
     try {
         $_REQUEST = $isSub ? array('type' => 'sub') : array();
-        $rows = $bs->getData($model, null, null, null, null, null, '', $isSub, false, array());
+        // A page limit, as data.php always sends. Without one the unscoped branch
+        // builds an empty WHERE and the query fails — which used to be counted as
+        // "denied", hiding exactly the lists that returned every employee's rows.
+        $rows = $bs->getData($model, null, null, null, ' LIMIT 0, 100000', null, '', $isSub, false, array());
+    } catch (\mysqli_sql_exception $e) {
+        // A broken query is not a denial. Surface it instead of passing silently.
+        $GLOBALS['listQueryErrors'][$model] = substr($e->getMessage(), 0, 80);
+        return null;
     } catch (\Throwable $e) {
         return null; // denied by checkSecureAccess
     }
@@ -106,7 +114,8 @@ $listAs = function ($model, $empId, $level, $isSub) use ($ctx, $bs, $userIds) {
 
 $rowsOut = array();
 $pass = 0; $leak = 0; $relaxed = 0; $untested = 0; $skip = 0; $subScope = 0;
-$leaks = array(); $subScoped = array();
+$leaks = array(); $subScoped = array(); $ownMissing = array();
+$listQueryErrors = array();
 
 foreach ($ctx->allModels() as $model => $fqcn) {
     try {
@@ -144,6 +153,12 @@ foreach ($ctx->allModels() as $model => $fqcn) {
     $ids = $listAs($model, $sub, 'Employee', false);
     if ($ids !== null && in_array($otherRow, $ids, true)) {
         $findings[] = 'employee list returned another employee\'s row';
+    }
+    // The other direction: a list the Employee may read must still include their
+    // own row. Reported (OWN-MISSING), not asserted — a model may filter its own
+    // list — so a scoping change that hides an employee's own data is visible.
+    if ($ids !== null && !in_array($subRow, $ids, true)) {
+        $ownMissing[] = $model;
     }
 
     // -- 3. Employee WITH type=sub: the parameter must not widen ---------------
@@ -242,6 +257,17 @@ if ($subScoped) {
         . "list their direct reports by design (the adapter opts in via isSubProfileTable):\n  "
         . implode(", ", $subScoped) . "\n";
 }
+if ($listQueryErrors) {
+    echo "\nQUERY ERRORS — the list query itself failed, so these were NOT checked ("
+        . count($listQueryErrors) . "):\n";
+    foreach ($listQueryErrors as $model => $message) {
+        echo "  " . $model . ' — ' . $message . "\n";
+    }
+}
+if ($ownMissing) {
+    echo "\nOWN-MISSING — an Employee's list did not include their own row (" . count($ownMissing) . "):\n  "
+        . implode(", ", $ownMissing) . "\n";
+}
 echo str_repeat('=', 96) . "\n";
 
-exit($leak > 0 ? 1 : 0);
+exit(($leak > 0 || !empty($listQueryErrors)) ? 1 : 0);

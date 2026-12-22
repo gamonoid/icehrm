@@ -2249,6 +2249,15 @@ class BaseService
         return $this->accessibleEmployeeIdCache[$key];
     }
 
+    /**
+     * Public accessor for projectForViewer(), for endpoints that load a record
+     * themselves instead of through getData()/getElement().
+     */
+    public function projectRecordForViewer($obj)
+    {
+        return $this->projectForViewer($obj);
+    }
+
     private function projectForViewer($obj)
     {
         if (!is_object($obj) || !method_exists($obj, 'getFieldsVisibleTo')) {

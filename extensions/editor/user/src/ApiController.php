@@ -75,18 +75,9 @@ class ApiController extends IceApiController
 					return false;
 				}
 
-				// Managers hold 'save' on all Employee records via the flat role matrix.
-				// Enforce subordinate scoping for Manager-type roles only — Admins already
-				// have unrestricted access and must not be blocked by this check.
-				$managerLevels = ['Manager', 'Restricted Manager'];
-				if ($object instanceof Employee && in_array($user->user_level, $managerLevels, true)) {
-					if (!PermissionManager::manipulationAllowed($user->employee, $object)) {
-						$restEndpoint->sendResponse(
-							new IceResponse(IceResponse::ERROR, null, 403)
-						);
-						return false;
-					}
-				}
+				// Which records the user may work with (their own and their
+				// subordinates') is part of getObjectAccess() above, for every kind
+				// of record — see EditorService::recordInScope().
 
 				$result = EditorService::updateContent($data['hash'], json_encode($data['data']));
 
@@ -129,8 +120,18 @@ class ApiController extends IceApiController
 					);
 				}
 				$nsTable = \Classes\BaseService::getInstance()->getFullQualifiedModelClassName($content->object_type);
+				if (empty($nsTable) || !class_exists($nsTable)) {
+					$restEndpoint->sendResponse(new IceResponse(IceResponse::ERROR, null, 400));
+					return false;
+				}
 				$obj = new $nsTable();
 				$obj->Load('id = ?', [$content->object_id]);
+
+				// Only someone who may open the document may answer its quiz.
+				if (empty($obj->id) || !in_array('element', EditorService::getObjectAccess($obj))) {
+					$restEndpoint->sendResponse(new IceResponse(IceResponse::ERROR, null, 403));
+					return false;
+				}
 
 				$newAnswers = json_decode(json_encode($data['data']));
 

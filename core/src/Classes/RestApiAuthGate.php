@@ -158,7 +158,7 @@ class RestApiAuthGate extends RestEndPoint
     /**
      * Check the request against the public route allowlist.
      */
-    private static function isPublic($uri, $method)
+    public static function isPublic($uri, $method)
     {
         $path = self::normalize($uri);
         $method = strtoupper($method);

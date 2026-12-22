@@ -20,6 +20,10 @@ entirely — hence no PHPUnit dependency was added.)
 | `security/SaveAccessTest.php` | The **`save`** column, all roles — may you edit a row outside your scope? |
 | `security/DeleteAccessTest.php` | The **`delete`** column, all roles — may you destroy a row outside your scope? |
 | `security/DataListAccessTest.php` | Row scoping of **`BaseService::getData()`** — the `data.php` list path the verb sweeps never reach. Asserts `type=sub` cannot widen a caller. |
+| `security/ListScopeContextsTest.php` | Re-runs `DataListAccessTest` under the other two contexts a request arrives in — an admin module path, and no module path at all (the REST API). An Employee must get only their own rows in every one. |
+| `security/RestRouteAccessTest.php` | Every REST route has an access policy, and the table of who may call what matches the reviewed snapshot in `security/snapshots/rest-route-access.txt`. A new route, or one whose access changed, fails here until the snapshot is reviewed and regenerated (`ICEHRM_UPDATE_SNAPSHOTS=1`). |
+| `security/RestHttpAccessTest.php` | The same rules over HTTP, through both API entry points: the gate refuses what a route's policy refuses, every GET route answers as its policy says for an Admin, a Manager and an Employee, and request parameters cannot widen a per-employee list. |
+| `lib/RestHttp.php` | Helpers for tests that call the REST API over HTTP (base URL, tokens, requests). |
 | `lib/VerbAccessSweep.php` | Shared sweep the five verb tests are built on: seven role scenarios, the vertical phase, expectations, reporting, exit code. |
 | `run.sh` | Brings up `mysql-testing` and runs the tests inside the `icehrm` testing container. |
 
@@ -42,6 +46,10 @@ test/integration/run.sh EmployeeElement # one test — exact file name, name wit
 docker compose -f docker-compose-testing.yaml run --rm --no-deps icehrm-testing \
   php -d xdebug.mode=off test/integration/security/EmployeeElementAccessTest.php
 ```
+
+`run.sh` also starts the app container, because the HTTP tests call the REST API
+through the real entry points. To run one of them by hand against another instance,
+set `ICEHRM_TEST_HTTP_BASE` (default `http://icehrm-testing:8090`).
 
 The DB seeds from `docker/init.sql` (schema + master data — a single admin
 employee). The tests seed the fixtures they need and delete them again, so the DB is

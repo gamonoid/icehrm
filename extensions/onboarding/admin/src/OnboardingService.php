@@ -93,6 +93,11 @@ class OnboardingService
         }
         $level = isset($input['user_level']) && in_array($input['user_level'], array('Employee', 'Manager', 'Admin'), true)
             ? $input['user_level'] : 'Employee';
+        // Nobody can hand out more access than they have: only an administrator
+        // may invite someone as an administrator.
+        if ($level === 'Admin' && !self::isAdministrator($user)) {
+            $errors['user_level'] = 'Only an administrator can invite an administrator.';
+        }
         if ($email !== '' && empty($errors['email'])) {
             if (!empty(Db::rows('SELECT id FROM Users WHERE email = ? LIMIT 1', array($email)))) {
                 $errors['email'] = 'Someone already has a login with this email address.';
@@ -553,11 +558,21 @@ class OnboardingService
         return null;
     }
 
+    private static function isAdministrator($user)
+    {
+        return !empty($user) && isset($user->user_level) && $user->user_level === 'Admin';
+    }
+
     public function resend($onboardingId, $user)
     {
         $o = $this->find($onboardingId);
         if ($o === null || $o['status'] !== 'Invited' || empty($o['invitation'])) {
             return array(null, 'Only invitations that have not been accepted can be resent.');
+        }
+        // Resending issues a new sign-in link, so an administrator's invitation
+        // can only be resent by an administrator.
+        if (isset($o['user_level']) && $o['user_level'] === 'Admin' && !self::isAdministrator($user)) {
+            return array(null, 'Only an administrator can resend an invitation for an administrator.');
         }
         $resp = (new UserInvitationService())->resend((int) $o['invitation']);
         if ($resp->getStatus() !== IceResponse::SUCCESS) {

@@ -27,24 +27,35 @@ class Kudos extends BaseModel
         return array("get", "element", "add", "save", "delete");
     }
 
+    /**
+     * Kudos are public: every employee may read all of them. Giving a kudos goes
+     * through the Kudos API (KudosUser\ApiController), which applies the monthly
+     * allowance, so the generic data paths do not offer "add".
+     */
     public function getManagerAccess()
     {
-        return array("get", "element", "add");
+        return array("get", "element");
     }
 
     public function getUserAccess()
     {
-        return array("get", "element", "add");
+        return array("get", "element");
     }
 
     public function getUserOnlyMeAccess()
     {
-        return array("get", "element", "add", "delete");
+        return array("get", "element", "delete");
     }
 
     public function getUserOnlyMeAccessField()
     {
         return "sender";
+    }
+
+    /** Kudos are public, so a list is not limited to the ones the caller sent. */
+    public function isSharedWithAllEmployees()
+    {
+        return true;
     }
 
     public function getModuleAccess()

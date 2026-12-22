@@ -134,6 +134,8 @@ class UserRestEndPoint extends RestEndPoint
 			}
 			// A password change (including by an admin) clears any failed-attempt lock.
 			PasswordManager::resetFailedLogins($user);
+			// Never send the password hash (or the login secrets) back.
+			unset($user->password, $user->login_hash, $user->googleUserData, $user->wrong_password_count);
 			return new IceResponse(IceResponse::SUCCESS, $user);
 		}
 		return new IceResponse(

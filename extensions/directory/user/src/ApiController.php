@@ -25,7 +25,8 @@ class ApiController extends IceApiController
                 }
                 $limit = static::DEFAULT_LIMIT;
                 if (isset($body['limit']) && intval($body['limit']) > 0) {
-                    $limit = intval($body['limit']);
+                    // A page at a time: no single request returns the whole staff list.
+                    $limit = min(intval($body['limit']), 100);
                 }
                 $query->setLength($limit);
 

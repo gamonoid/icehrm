@@ -60,6 +60,35 @@ class DashboardService
         return array_values($banners);
     }
 
+    /**
+     * May this user see the organization-wide dashboard data?
+     *
+     * It covers the whole company — headcount, every employee's pending and
+     * upcoming leave, expense totals — so it is for the users the Organization
+     * Overview module (admin/dashboard) is enabled for, the same rule that puts
+     * the module in their menu. A Manager's own view is the team data on the
+     * employee dashboard.
+     */
+    public static function canView($user)
+    {
+        if (empty($user) || empty($user->user_level)) {
+            return false;
+        }
+        if ($user->user_level === 'Admin') {
+            return true;
+        }
+        try {
+            $service = ModuleAccessService::getInstance();
+            $module = $service->getModule('dashboard', 'admin');
+            if (empty($module) || empty($module->id)) {
+                return false;
+            }
+            return (bool) $service->isModuleEnabledForUser($module->id, $user);
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
     /** @param \Users\Common\Model\User $user */
     public function getData($user)
     {

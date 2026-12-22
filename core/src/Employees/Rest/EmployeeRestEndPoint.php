@@ -81,6 +81,23 @@ JSON;
 
 
         $employeesList = $responseData['data'];
+        // An Employee-level supervisor lists their reports with the directory
+        // fields only, the same as when they open one of them.
+        if (!in_array($user->user_level, array('Admin', 'Manager', 'Restricted Admin', 'Restricted Manager'), true)) {
+            $visible = (new Employee())->getFieldsVisibleTo($user, false, false);
+            if (is_array($visible)) {
+                $visible[] = 'image';
+                foreach ($employeesList as $key => $employee) {
+                    $limited = new \stdClass();
+                    foreach ($visible as $field) {
+                        if (isset($employee->{$field})) {
+                            $limited->{$field} = $employee->{$field};
+                        }
+                    }
+                    $employeesList[$key] = $limited;
+                }
+            }
+        }
         // SHOW own employee - disabled for now due to data security
 //        if ( null !== $me && !empty($me->id)){
 //            $me = $this->enrichAndCleanObject($query, $me, []);
@@ -107,6 +124,22 @@ JSON;
         return $response;
     }
 
+
+    /**
+     * Does this user see an employee's full record, or only the directory fields?
+     * Full: the employee themselves, an Admin, and a Manager (who only reaches
+     * this point for their own subordinates).
+     */
+    private function seesFullRecord($user, $employee)
+    {
+        if (in_array($user->user_level, array('Admin', 'Manager', 'Restricted Admin', 'Restricted Manager'), true)) {
+            return true;
+        }
+        $profileId = BaseService::getInstance()->getCurrentProfileId();
+
+        return !empty($profileId) && !empty($employee) && isset($employee->id)
+            && (string) $employee->id === (string) $profileId;
+    }
 
     public function get(User $user, $parameter)
     {
@@ -158,6 +191,14 @@ JSON;
             true
         );
 
+        // The full record is for the employee themselves, an Admin, and a Manager
+        // over their subordinates. Anyone else who may open the record — an
+        // Employee-level supervisor — gets the directory fields only.
+        $fullRecord = $this->seesFullRecord($user, $emp);
+        if (!$fullRecord) {
+            $emp = BaseService::getInstance()->projectRecordForViewer($emp);
+        }
+
         $emp = $this->enrichElement($emp, json_decode($mapping, true));
 
         // Add supervisor image if supervisor exists
@@ -177,10 +218,12 @@ JSON;
         $emp->can_login = 0;
         if (!empty($user->id)) {
             $emp->can_login = 1;
-            $emp->user_id = $user->id;
-            $emp->user_name = $user->username;
-            $emp->user_email = $user->email;
-            $emp->user_level = $user->user_level;
+            if ($fullRecord) {
+                $emp->user_id = $user->id;
+                $emp->user_name = $user->username;
+                $emp->user_email = $user->email;
+                $emp->user_level = $user->user_level;
+            }
         }
 
         if (!empty($emp)) {
