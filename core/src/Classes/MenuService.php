@@ -455,6 +455,23 @@ class MenuService
         if (!is_array($userLevels)) {
             $userLevels = [];
         }
+        $itemRoles = !empty($item['user_roles']) ? $item['user_roles'] : [];
+        if (!is_array($itemRoles)) {
+            $itemRoles = [];
+        }
+
+        // A restricted level sees an item only where it may also open the module:
+        // one of its roles is attached AND the base level is among the item's
+        // levels (ModuleAccessService::userMayAccessModuleLevels). Showing an item
+        // on the role alone listed modules the user was then refused.
+        if (PermissionManager::isRestrictedUserLevel($level)) {
+            $baseLevel = str_replace('Restricted ', '', $level);
+
+            return !empty($roles)
+                && in_array($baseLevel, $userLevels)
+                && !empty(array_intersect($itemRoles, $roles));
+        }
+
         if (in_array($level, $userLevels)) {
             return true;
         }
@@ -462,10 +479,6 @@ class MenuService
         // level not directly allowed -> allow only via an overlapping custom role
         if (empty($roles)) {
             return false;
-        }
-        $itemRoles = !empty($item['user_roles']) ? $item['user_roles'] : [];
-        if (!is_array($itemRoles)) {
-            $itemRoles = [];
         }
         return !empty(array_intersect($itemRoles, $roles));
     }

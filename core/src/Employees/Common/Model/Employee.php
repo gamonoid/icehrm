@@ -168,6 +168,13 @@ class Employee extends BaseModel
         if (!empty($user) && $user->user_level === 'Admin') {
             return array();
         }
+        // The approval chain is set through employees/{id}/approvers, by an Admin
+        // or a role with access to all employee data. Nobody else sets it by
+        // editing the record — a Manager editing a subordinate included.
+        $approvers = EmployeeAccess::hasAccessToAllEmployeeData()
+            ? array()
+            : array('approver1', 'approver2', 'approver3');
+
         $selfId = BaseService::getInstance()->getCurrentProfileId();
         if (!empty($this->id) && !empty($selfId) && (string) $this->id === (string) $selfId) {
             return array(
@@ -181,7 +188,7 @@ class Employee extends BaseModel
                 'eligible_for_rehire', 'regrettable',
             );
         }
-        return array();
+        return $approvers;
     }
 
     private function initHistory($obj)
