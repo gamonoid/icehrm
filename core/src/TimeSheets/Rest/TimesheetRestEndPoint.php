@@ -422,15 +422,48 @@ class TimesheetRestEndPoint extends RestEndPoint
             return new IceResponse(IceResponse::ERROR, 'Cannot modify entries in approved timesheet', 400);
         }
 
-        // Update fields if provided
+        // Update fields if provided. What the request changes goes through the
+        // same rules addTimeEntry() applies.
         if (!empty($body['date']) && !empty($body['start_time']) && !empty($body['end_time'])) {
-            $timeEntry->date_start = $body['date'] . ' ' . $body['start_time'];
-            $timeEntry->date_end = $body['date'] . ' ' . $body['end_time'];
+            $dateStart = $body['date'] . ' ' . $body['start_time'];
+            $dateEnd = $body['date'] . ' ' . $body['end_time'];
+
+            if (strtotime($dateStart) === false || strtotime($dateEnd) === false
+                || strtotime($dateEnd) <= strtotime($dateStart)
+            ) {
+                return new IceResponse(IceResponse::ERROR, 'End time must be after start time', 400);
+            }
+
+            $entryDate = $body['date'];
+            if ($entryDate < $timesheet->date_start || $entryDate > $timesheet->date_end) {
+                return new IceResponse(
+                    IceResponse::ERROR,
+                    'Date must be within timesheet period (' . $timesheet->date_start . ' to '
+                    . $timesheet->date_end . ')',
+                    400
+                );
+            }
+
+            $timeEntry->date_start = $dateStart;
+            $timeEntry->date_end = $dateEnd;
             $timeEntry->time_start = $body['start_time'];
             $timeEntry->time_end = $body['end_time'];
+
+            // Model validation (attendance cross-check) on the new period.
+            $validationResult = $timeEntry->validateSave($timeEntry);
+            if ($validationResult->getStatus() !== IceResponse::SUCCESS) {
+                return new IceResponse(IceResponse::ERROR, $validationResult->getData(), 400);
+            }
         }
 
         if (isset($body['project'])) {
+            if (!empty($body['project'])) {
+                $project = new Project();
+                $project->Load('id = ?', [$body['project']]);
+                if (empty($project->id)) {
+                    return new IceResponse(IceResponse::ERROR, 'Project not found', 404);
+                }
+            }
             $timeEntry->project = $body['project'] ?: null;
         }
 

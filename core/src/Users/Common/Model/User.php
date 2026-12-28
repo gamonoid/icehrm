@@ -159,6 +159,15 @@ class User extends BaseModel
     }
 
     /**
+     * The generic list (BaseService::get) runs this hook instead of
+     * postProcessGetData(); the stored login secrets leave on no path.
+     */
+    public function postProcessGetList($obj)
+    {
+        return BaseService::getInstance()->cleanUpUser($obj);
+    }
+
+    /**
      * Columns this model's select boxes may request (see
      * BaseModel::fieldValueFields). Derived from the pickers that actually exist,
      * so this allows today's usage and nothing more.

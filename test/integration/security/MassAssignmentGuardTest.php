@@ -47,7 +47,7 @@ verdict("EmployeeOvertime: Manager actor protects 'status'",
 verdict("EmployeeOvertime: Admin actor protects nothing",
     $overtime->getProtectedFields(mkUser('Admin')) === array());
 
-// Employee: protection applies only to a non-admin editing their OWN record.
+// Employee: the self-edit protection applies only to a non-admin editing their OWN record.
 list($mgr, $sub, $other) = $ctx->ensureManagerFixture();
 $ctx->actAsRealUser($sub, 'Employee');
 $ownEmp = new \Employees\Common\Model\Employee();
@@ -62,8 +62,11 @@ verdict("Employee: self-edit protects pay_grade/job_title/status",
 
 $otherEmp = new \Employees\Common\Model\Employee();
 $otherEmp->Load('id = ?', array($other));
-verdict("Employee: editing SOMEONE ELSE's record is not self-protected here",
-    $otherEmp->getProtectedFields($bs->getCurrentUser()) === array());
+// The self-edit fields do not apply to somebody else's record. The approval chain
+// is the exception: it is set through employees/{id}/approvers, never by editing
+// the record, unless the actor is an Admin or has access to all employee data.
+verdict("Employee: SOMEONE ELSE's record protects the approval chain only",
+    $otherEmp->getProtectedFields($bs->getCurrentUser()) === array('approver1', 'approver2', 'approver3'));
 
 $ctx->actAsRealUser($mgr, 'Admin');
 verdict("Employee: Admin actor protects nothing (own record)",

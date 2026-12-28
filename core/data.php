@@ -301,7 +301,7 @@ if (isset($_REQUEST['version']) && $_REQUEST['version'] === 'v2') {
         $row = new stdClass();
         $colCount = count($columns);
         for ($i = 0; $i < $colCount; $i++) {
-            $row->{$columns[$i]} = $item->{$columns[$i]};
+            $row->{$columns[$i]} = isset($item->{$columns[$i]}) ? $item->{$columns[$i]} : null;
         }
         $output['objects'][] = $row;
     }
@@ -325,7 +325,7 @@ if (isset($_REQUEST['version']) && $_REQUEST['version'] === 'v2') {
         $row = array();
         $colCount = count($columns);
         for ($i = 0; $i < $colCount; $i++) {
-            $row[] = $item->{$columns[$i]};
+            $row[] = isset($item->{$columns[$i]}) ? $item->{$columns[$i]} : null;
         }
         $row["_org"] = \Classes\BaseService::getInstance()->cleanUpAdoDB($item);
         $output['aaData'][] = $row;

@@ -907,7 +907,14 @@ class BaseService
             $list = $this->populateMapping($list, $map);
         }
 
-        return $list;
+        // Withhold columns this viewer may not see, as get() and getElement() do.
+        // No-op for every model that does not override getFieldsVisibleTo().
+        $projectedList = array();
+        foreach ($list as $listObj) {
+            $projectedList[] = $this->projectForViewer($listObj);
+        }
+
+        return $projectedList;
     }
 
     /**
@@ -2423,6 +2430,22 @@ class BaseService
         return $this->projectForViewer($obj);
     }
 
+    /**
+     * Does the current user hold a role granted all employee data? Memoised per
+     * user, as in listScopeClause().
+     */
+    private function currentUserHasAllEmployeeData()
+    {
+        $user = $this->currentUser;
+        $key = isset($user->id) ? (string) $user->id : '';
+        if (!isset($this->hasAllEmployeeDataAccessCache[$key])) {
+            $this->hasAllEmployeeDataAccessCache[$key] =
+                \Employees\Common\Model\EmployeeAccess::hasAccessToAllEmployeeData();
+        }
+
+        return (bool) $this->hasAllEmployeeDataAccessCache[$key];
+    }
+
     private function projectForViewer($obj)
     {
         if (!is_object($obj) || !method_exists($obj, 'getFieldsVisibleTo')) {
@@ -2436,9 +2459,23 @@ class BaseService
 
         $isPrivileged = false;
         if (!empty($user) && isset($user->user_level)) {
-            if ($user->user_level === 'Admin') {
+            // A restricted level counts as its base level on a model its roles
+            // cover, and as an Employee on any other — the rule checkSecureAccess()
+            // and the list scope apply.
+            $level = $user->user_level;
+            if (PermissionManager::isRestrictedUserLevel($level)) {
+                $level = $this->restrictedUserMayUseModel($obj)
+                    ? str_replace('Restricted ', '', $level)
+                    : 'Employee';
+            }
+
+            if ($level === 'Admin') {
                 $isPrivileged = true;
-            } elseif ($user->user_level === 'Manager' && $ownerId !== null) {
+            } elseif ($this->currentUserHasAllEmployeeData()) {
+                // A role granted all employee data: the list scope already returns
+                // every employee's rows to this user.
+                $isPrivileged = true;
+            } elseif ($level === 'Manager' && $ownerId !== null) {
                 // Subordinates only (the set includes the manager, so their own record is
                 // covered). NOT PermissionManager::manipulationAllowed($..., $obj): that
                 // branches on $obj->table, which cleanUpAdoDB() has already stripped from
@@ -2464,6 +2501,11 @@ class BaseService
         $allowed = $obj->getFieldsVisibleTo($user, $isSelf, $isPrivileged);
         if ($allowed === null || !is_array($allowed)) {
             return $obj;
+        }
+        // Computed display values (e.g. the profile image) are not table columns
+        // and stay with the fields a colleague may see.
+        if (method_exists($obj, 'getVirtualFields')) {
+            $allowed = array_merge($allowed, (array) $obj->getVirtualFields());
         }
 
         $projected = clone $obj;
