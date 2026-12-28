@@ -51,6 +51,40 @@ class ModuleAccessService
     }
 
     /**
+     * Is this module part of the Employee view?
+     *
+     * Every logged-in user has the Employee view — the self-service screens a
+     * plain Employee sees (MenuService::getViewMenus builds it for the "Employee"
+     * level whoever is asking). That includes users at a restricted level: their
+     * roles decide which OTHER modules they get, not whether they can use their
+     * own self-service screens.
+     */
+    public function isModuleInEmployeeView($moduleId)
+    {
+        if (!isset($this->moduleIdMap[$moduleId])) {
+            return false;
+        }
+        $levels = json_decode((string) $this->moduleIdMap[$moduleId]->user_levels, true);
+
+        return is_array($levels) && in_array('Employee', $levels, true);
+    }
+
+    /**
+     * May the user open this module's screens and call its endpoints?
+     *
+     * Yes if the module is enabled for them (their level or roles), or if it is
+     * part of the Employee view every logged-in user has. Use this to decide
+     * whether a request may reach a module. It does NOT say the user has their
+     * level's data permissions there — for a restricted level that needs
+     * isModuleEnabledForUser(), i.e. a role that covers the module.
+     */
+    public function mayUserOpenModule($moduleId, $user)
+    {
+        return (bool) $this->isModuleEnabledForUser($moduleId, $user)
+            || $this->isModuleInEmployeeView($moduleId);
+    }
+
+    /**
      * Whether $user is permitted for a module with these declared user_levels /
      * user_roles. This is the SAME rule the menu uses to decide visibility, factored
      * out so the request layer can enforce it directly.

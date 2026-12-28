@@ -128,6 +128,15 @@ expectScope('an unknown type is denied', 'extension', 'zz_scope_user|other', $em
 expectScope('extra segments are denied', 'extension', 'zz_scope_user|user|admin', $employee, false);
 expectScope('an unknown extension is denied', 'extension', 'zz_scope_missing|user', $admin, false);
 
+// Restricted levels: the self-service (Employee view) modules are open to every
+// logged-in user; other modules need a role that covers them.
+$restrictedEmployee = scopeUser('Restricted Employee');
+$restrictedAdmin = scopeUser('Restricted Admin');
+expectScope('Restricted Employee reaches a self-service module', 'extension', 'zz_scope_both|user', $restrictedEmployee, true);
+expectScope('Restricted Employee is DENIED the admin module', 'extension', 'zz_scope_both|admin', $restrictedEmployee, false);
+expectScope('Restricted Admin reaches a self-service module', 'extension', 'zz_scope_both|user', $restrictedAdmin, true);
+expectScope('Restricted Admin with no matching role is DENIED the admin module', 'extension', 'zz_scope_both|admin', $restrictedAdmin, false);
+
 echo "\n" . str_repeat('=', 64) . "\n";
 printf("MODULE SCOPE RESOLVER  PASS=%d  FAIL=%d\n", $pass, $fail);
 if ($failures) {

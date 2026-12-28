@@ -1423,7 +1423,7 @@ class BaseService
             $ele = $finder;
         }
 
-        $this->checkSecureAccess("get", $ele, $table, $_POST);
+        $this->checkSecureAccess("get", $ele, $table, $_POST, true);
 
         // $key and $value name COLUMNS and arrive straight from the request —
         // service.php sanitises t/ft/ob/sSearch/cl but not these. Unchecked, any
@@ -1814,12 +1814,31 @@ class BaseService
         return false;
     }
 
-    public function checkSecureAccess($type, $object, $table, $request)
+    /**
+     * @param string $type      "get", "element", "add", "save" or "delete"
+     * @param mixed  $object    the model (and, for a record-level verb, the record)
+     * @param string $table
+     * @param array  $request
+     * @param bool   $forPicker true only for getFieldValues(): the id/label pairs
+     *                          behind a form's dropdown, which expose a model's
+     *                          published display fields and nothing else
+     */
+    public function checkSecureAccess($type, $object, $table, $request, $forPicker = false)
     {
         $userOnlyMeAccessRequestField = $object->getUserOnlyMeAccessRequestField();
         $userOnlyMeAccessField = $object->getUserOnlyMeAccessField();
 
         $accessMatrix = $object->getRoleBasedAccess($this->currentUser->user_level, $this->currentUser->user_roles);
+
+        // A restricted level has its base level's permissions only inside the modules
+        // the user's roles cover. Outside them it is left with what belongs to every
+        // user: their own records, and shared reference data.
+        if (!$forPicker
+            && PermissionManager::isRestrictedUserLevel($this->currentUser->user_level)
+            && !$this->restrictedUserMayUseModel($object)
+        ) {
+            $accessMatrix = $this->accessOutsideRestrictedModules($object);
+        }
 
         // A role grant says WHICH VERBS a level may use — never WHICH ROWS. For a manager
         // performing a record-level verb we additionally require that the record belongs to
@@ -1911,6 +1930,142 @@ class BaseService
     }
 
     /**
+     * Do the current (restricted-level) user's roles cover a module this model
+     * belongs to?
+     *
+     * A restricted level — Restricted Admin, Restricted Manager, Restricted
+     * Employee — is its base level confined to the modules the user's roles are
+     * attached to. The menu and the module action dispatcher apply that rule; this
+     * applies the same rule (ModuleAccessService::isModuleEnabledForUser) to the
+     * generic data actions, which otherwise judge only the user LEVEL and so gave a
+     * restricted user the base level's access to every model.
+     *
+     * A model that belongs to no module (see modulesOfModel()) is covered by no
+     * role.
+     */
+    private function restrictedUserMayUseModel($object)
+    {
+        $user = $this->currentUser;
+        $cacheKey = (isset($user->id) ? $user->id : '') . ':' . get_class($object);
+        if (isset($this->restrictedModelAccessCache[$cacheKey])) {
+            return $this->restrictedModelAccessCache[$cacheKey];
+        }
+
+        $allowed = false;
+        try {
+            $service = ModuleAccessService::getInstance();
+            foreach ($this->modulesOfModel($object) as $lookup) {
+                $module = @$service->getModule($lookup[0], $lookup[1]);
+                if (!empty($module) && !empty($module->id)
+                    && $service->isModuleEnabledForUser($module->id, $user)
+                ) {
+                    $allowed = true;
+                    break;
+                }
+            }
+        } catch (\Throwable $e) {
+            $allowed = false;
+        }
+
+        $this->restrictedModelAccessCache[$cacheKey] = $allowed;
+
+        return $allowed;
+    }
+
+    /**
+     * The modules a model belongs to, as [name, group] pairs for
+     * ModuleAccessService::getModule(). Two sources, combined:
+     *
+     *   - the modules whose manager registers the model (setupModuleClassDefinitions)
+     *     — the module that owns its screens, e.g. JobTitle in admin/jobs;
+     *   - the modules the model names itself (getModuleAccess) — the other modules
+     *     that work with it, e.g. JobTitle in admin/employees.
+     *
+     * @return array[]
+     */
+    private function modulesOfModel($object)
+    {
+        if ($this->modelModuleMap === null) {
+            $this->modelModuleMap = array();
+            foreach ($this->getModuleManagers() as $moduleManager) {
+                $moduleObject = $moduleManager->getModuleObject();
+                if (!is_array($moduleObject) || empty($moduleObject['name'])) {
+                    continue;
+                }
+                // Core user modules are typed "modules"; the Modules table calls that group "user".
+                $group = $moduleManager->getModuleType() === 'admin' ? 'admin' : 'user';
+                foreach ((array) $moduleManager->getModelClasses() as $modelClass) {
+                    $this->modelModuleMap[$modelClass][] = array($moduleObject['name'], $group);
+                }
+            }
+        }
+
+        $modules = array();
+        try {
+            $shortName = (new \ReflectionClass($object))->getShortName();
+            if (isset($this->modelModuleMap[$shortName])) {
+                $modules = $this->modelModuleMap[$shortName];
+            }
+        } catch (\ReflectionException $e) {
+        }
+
+        $declared = $object->getModuleAccess();
+        foreach ((is_array($declared) ? $declared : array()) as $moduleAccess) {
+            $name = $moduleAccess->getName();
+            $group = $moduleAccess->getGroup();
+            if ($group === 'extension') {
+                // An extension can have an admin and a user module under one name.
+                $modules[] = array($name . '|admin', $group);
+                $modules[] = array($name . '|user', $group);
+            } else {
+                $modules[] = array($name, $group);
+            }
+        }
+
+        return $modules;
+    }
+
+    /**
+     * What a restricted-level user keeps on a model none of their roles cover:
+     *
+     *   - their OWN record, with the access every user has to their own records;
+     *   - a list of their own rows, where an Employee may list the model;
+     *   - read access to shared reference data — a model with no employee owner
+     *     that every Employee may read (countries, job titles ...), which their
+     *     forms need whatever module they work in.
+     *
+     * That is what an Employee has. Nothing of the base level's access to other
+     * people's records.
+     */
+    private function accessOutsideRestrictedModules($object)
+    {
+        $access = array();
+
+        $ownerId = $object->getEmployee();
+        if (!empty($ownerId) && !empty($this->currentUser->id)) {
+            $employee = $this->getEmployeeByUserId($this->currentUser->id);
+            if (!empty($employee) && (string) $ownerId === (string) $employee->id) {
+                $access = $object->getUserOnlyMeAccess();
+            }
+        }
+
+        $ownerField = $object->getUserOnlyMeAccessField();
+        $columns = $object->getColumns();
+        $hasOwnerColumn = !empty($ownerField) && is_array($columns) && in_array($ownerField, $columns, true);
+        $employeeAccess = (array) $object->getUserAccess();
+        if (!$hasOwnerColumn) {
+            $access = array_merge($access, array_intersect(array('get', 'element'), $employeeAccess));
+        } elseif (in_array('get', $employeeAccess, true)) {
+            // A list an Employee may read. It comes back limited to the caller's own
+            // rows: by $userTables inside a self-service module, and otherwise by
+            // listScopeClause(), which treats this user as an Employee here.
+            $access[] = 'get';
+        }
+
+        return array_values(array_unique($access));
+    }
+
+    /**
      * Whether the current user owns an existing user-scoped record: the record's owner
      * field (e.g. `employee`, or `id` for the Employee model) must equal the current
      * user's profile id. Reads the PERSISTED owner from the DB by primary key, so a
@@ -1952,6 +2107,8 @@ class BaseService
      * check hits the DB. Keyed for the same reason as the cache above.
      */
     private $hasAllEmployeeDataAccessCache = array();
+    private $restrictedModelAccessCache = array();
+    private $modelModuleMap = null;
 
     /**
      * May the current MANAGER perform this record-level verb on this record? (finding 2.11)
@@ -2171,6 +2328,14 @@ class BaseService
         }
         $isManager = in_array($user->user_level, array('Manager', 'Restricted Manager'), true);
         $isEmployee = in_array($user->user_level, array('Employee', 'Restricted Employee'), true);
+        // A restricted level has its base level's reach only inside the modules its
+        // roles cover. On any other model it is an Employee: own rows.
+        if (PermissionManager::isRestrictedUserLevel($user->user_level)
+            && !$this->restrictedUserMayUseModel($obj)
+        ) {
+            $isManager = false;
+            $isEmployee = true;
+        }
         if (!$isManager && !$isEmployee) {
             return $none;
         }

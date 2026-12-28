@@ -170,6 +170,17 @@ routeVerdict('a user with no id is refused even an any-user route', RouteAccess:
 routeVerdict('a route with no policy is refused for an Admin', RouteAccess::allows(array('type' => RouteAccess::TYPE_NONE), $roles['A']) === false);
 routeVerdict('a route of an unknown module is refused for an Admin', RouteAccess::allows(array('type' => RouteAccess::TYPE_MODULE, 'group' => 'admin', 'name' => 'zz_no_such_module'), $roles['A']) === false);
 
+// Restricted levels: every user has the self-service (Employee view) modules;
+// a restricted user's roles decide which other modules they get.
+$restrictedNoRole = routeAccessUser('Restricted Employee');
+$restrictedAdminNoRole = routeAccessUser('Restricted Admin');
+routeVerdict('a Restricted Employee may call a self-service module\'s route', $decide('GET', '/kudos/me', $restrictedNoRole) === true);
+routeVerdict('a Restricted Employee may call an any-user route', $decide('GET', '/employees/me', $restrictedNoRole) === true);
+routeVerdict('a Restricted Employee may NOT call an admin module\'s route', $decide('GET', '/demo-mode/status', $restrictedNoRole) === false);
+routeVerdict('a Restricted Admin with no matching role may NOT call an admin module\'s route', $decide('GET', '/demo-mode/status', $restrictedAdminNoRole) === false
+    && $decide('POST', '/employees', $restrictedAdminNoRole) === false);
+routeVerdict('a Restricted Admin may still call a self-service module\'s route', $decide('GET', '/kudos/me', $restrictedAdminNoRole) === true);
+
 echo "\n" . str_repeat('=', 64) . "\n";
 printf("REST ROUTE ACCESS  PASS=%d  FAIL=%d\n", $pass, $fail);
 if ($failures) {

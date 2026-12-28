@@ -43,9 +43,35 @@ class User extends BaseModel
         return array();
     }
 
+    /**
+     * Only an Admin decides what access a login has. Anyone else who may edit a
+     * user (a restricted admin whose role covers the Users module) keeps the stored
+     * value of the fields that grant access or allow taking an account over: the
+     * level and roles, the password, and the email and username used to sign in or
+     * reset the password.
+     */
+    public function getProtectedFields($user)
+    {
+        if (!empty($user) && $user->user_level === 'Admin') {
+            return array();
+        }
+
+        return array(
+            'user_level', 'user_roles', 'password', 'email', 'username', 'employee',
+            'login_hash', 'googleUserData',
+            'wrong_password_count', 'last_wrong_attempt_at', 'last_password_requested_at',
+        );
+    }
+
     public function validateSave($obj)
     {
         $userTemp = new User();
+
+        // Creating a login is an Admin action, as in UsersActionManager::saveUser().
+        $actor = \Classes\BaseService::getInstance()->getCurrentUser();
+        if (empty($obj->id) && (empty($actor) || $actor->user_level !== 'Admin')) {
+            return new IceResponse(IceResponse::ERROR, "Only an admin can add a user");
+        }
 
         // Username is UNIQUE in the DB (unique index on Users.username). Catch a
         // duplicate here with a clear message instead of letting the INSERT/UPDATE

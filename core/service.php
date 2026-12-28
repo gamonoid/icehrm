@@ -198,6 +198,16 @@ try {// Domain aware input cleanup
                 isset($caModuleObject['user_roles']) ? $caModuleObject['user_roles'] : null,
                 $user
             );
+            // The self-service modules — those a plain Employee has — belong to
+            // every logged-in user (the Employee view), which includes users at a
+            // restricted level whose roles name other modules.
+            if (!$caAllowed
+                && isset($caModuleObject['user_levels'])
+                && is_array($caModuleObject['user_levels'])
+                && in_array('Employee', $caModuleObject['user_levels'], true)
+            ) {
+                $caAllowed = true;
+            }
         }
         // Approval actions are a deliberate exception. The SPA routes changeStatus and
         // getLogs to admin=<module> even when the user is on the USER module's Approvals
